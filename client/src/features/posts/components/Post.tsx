@@ -28,12 +28,7 @@ type PostProps = {
   deletePost: (postId: string) => Promise<void>;
 };
 
-const Post = ({
-  post,
-  isLoadingInit,
-  toggleLike,
-  deletePost,
-}: PostProps) => {
+const Post = ({ post, isLoadingInit, toggleLike, deletePost }: PostProps) => {
   const [isShowingComments, setIsShowingComments] = useState(false);
   const currentUserId = useAuthStore((state) => state.user?.id);
   const isAuthor = currentUserId === post.authorId;

@@ -30,6 +30,7 @@
     "express-validator": "^7.3.2",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
+    "obscenity": "^0.4.6",
     "pg": "^8.23.1"
   },
   "devDependencies": {

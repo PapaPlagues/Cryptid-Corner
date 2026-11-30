@@ -19,14 +19,16 @@ const imageFilter = (
   allowedMimeTypes.includes(file.mimetype) ? cb(null, true) : cb(null, false);
 };
 
+// 250kb limit
 const retrieveImageMulter = multer({
   storage,
   fileFilter: imageFilter,
   limits: {
-    fileSize: 1024 * 250, // 250kb limit
+    fileSize: 1024 * 250,
   },
 });
 
 const retrieveAvatar = retrieveImageMulter.single("avatar");
+const retrieveMedia = retrieveImageMulter.single("media");
 
-export { retrieveAvatar };
+export { allowedMimeTypes, retrieveAvatar, retrieveMedia };

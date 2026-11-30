@@ -7,6 +7,12 @@ import { userRouter } from "#features/users/user.router.js";
 import { currentRouter } from "#features/users/current.router.js";
 import { postRouter } from "#features/posts/post.router.js";
 import { commentRouter } from "#features/posts/comment.router.js";
+import { chatRouter } from "#features/chat/chat.router.js";
+import { publicChatRouter } from "#features/chat/publicChat.router.js";
+import {
+  error404Handler,
+  errorHandler,
+} from "#shared/middleware/errorHandler.js";
 
 const app = express();
 app.use(
@@ -27,5 +33,11 @@ app.use("/api/current", currentRouter);
 app.use("/api/users", userRouter);
 app.use("/api/posts", postRouter);
 app.use("/api/comments", commentRouter);
+app.use("/api/chats", chatRouter);
+app.use("/api/chats-public", publicChatRouter);
+
+// error handling
+app.use(/(.*)/, error404Handler);
+app.use(errorHandler);
 
 export default app;
