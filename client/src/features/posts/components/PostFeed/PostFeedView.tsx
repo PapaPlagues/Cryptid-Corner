@@ -34,20 +34,26 @@ const PostFeedView = ({
 
   return (
     <Scrollable
-      className="flex flex-1 flex-col"
+      className="frame-scrollbar flex flex-1 flex-col"
       hasMore={hasNextPage}
       isLoadingMore={isLoadingNextPage}
       onReachBottom={loadMore}
     >
+      <header className="mb-4 flex h-12 items-center justify-center rounded-xl border border-primary/50 bg-panel/90">
+        <h1 className="font-display text-2xl text-primary-light">
+          <span className="text-foreground">CRYPTID</span> CORNER
+        </h1>
+      </header>
+
       <section className="flex flex-col gap-4 border-b pb-4">
         {/* Feed heading */}
         <header className="flex items-center justify-between">
-          <div className="flex items-center gap-5">
+          <div className="grid w-full grid-cols-2 gap-2">
             <button
-              className={`border-b-2 py-2 text-base font-semibold ${
+              className={`rounded-lg py-2.5 text-sm font-semibold transition-colors ${
                 feedType === "following"
-                  ? "border-primary"
-                  : "border-transparent text-muted-foreground"
+                  ? "btn-glow"
+                  : "bg-secondary text-text-secondary hover:bg-secondary/80 hover:text-foreground"
               }`}
               onClick={() => handleFeedChange("following")}
               disabled={isLoadingInit}
@@ -55,10 +61,10 @@ const PostFeedView = ({
               For You
             </button>
             <button
-              className={`border-b-2 py-2 text-base font-semibold ${
+              className={`rounded-lg py-2.5 text-sm font-semibold transition-colors ${
                 feedType === "all"
-                  ? "border-primary"
-                  : "border-transparent text-muted-foreground"
+                  ? "btn-glow"
+                  : "bg-secondary text-text-secondary hover:bg-secondary/80 hover:text-foreground"
               }`}
               onClick={() => handleFeedChange("all")}
               disabled={isLoadingInit}

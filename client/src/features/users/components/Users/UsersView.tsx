@@ -18,8 +18,8 @@ const UsersView = ({ users }: UsersViewProps) => {
     : [];
 
   return (
-    <div className="flex flex-col gap-4">
-      <section className="flex flex-col gap-4 border-b border-border/70 pb-5">
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <section className="flex shrink-0 flex-col gap-4 border-b border-border/70 pb-5">
         <div className="space-y-1">
           <p className="font-heading text-xs font-semibold tracking-widest text-primary uppercase">
             Cryptid directory
@@ -41,7 +41,9 @@ const UsersView = ({ users }: UsersViewProps) => {
         />
       </section>
 
-      <UsersList users={filteredUsers} />
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <UsersList users={filteredUsers} />
+      </div>
     </div>
   );
 };

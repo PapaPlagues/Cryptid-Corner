@@ -14,7 +14,7 @@ type UsersListProps = {
 
 const UsersList = ({ users }: UsersListProps) => {
   return (
-    <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-3">
       {users.map((user) => (
         <li key={user.id}>
           <Card className="flex h-full flex-row items-start gap-4 rounded-lg border border-border/60 bg-secondary/40 p-4 shadow-none transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-secondary/70 hover:shadow-lg hover:shadow-black/10">

@@ -9,8 +9,8 @@ const UserPage = () => {
   }
 
   return (
-    <div className="relative grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 xl:grid-cols-[minmax(0,40rem)_16rem] xl:justify-center xl:gap-6">
-      <div className="main-container flex min-h-0 min-w-0 flex-col">
+    <div className="flex min-h-0 min-w-0 w-full flex-1 justify-center">
+      <div className="feed-frame flex min-h-0 w-full max-w-[36rem] flex-col">
         <UserProfile userId={userId} />
       </div>
     </div>

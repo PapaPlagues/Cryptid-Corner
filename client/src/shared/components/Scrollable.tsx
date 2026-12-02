@@ -52,7 +52,7 @@ const Scrollable = ({
       scrollableNodeProps={{ ref: scrollRootRef }}
       className={`min-h-0 min-w-0 ${className}`}
     >
-      <div className="pr-3">
+      <div className="px-3">
         {children}
         <div className="h-1" ref={sentinelRef} />
       </div>

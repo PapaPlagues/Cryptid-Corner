@@ -15,12 +15,12 @@ const CreatePost = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+    <form onSubmit={handleSubmit} className="composer flex flex-col gap-3">
       <Input
         placeholder="Share a sighting or story..."
         value={content}
         onChange={(e) => setContent(e.target.value)}
-        className="border-border bg-background text-sm shadow-sm transition-shadow py-5"
+        className="field text-sm"
       />
 
       <div className="flex items-center justify-between">
@@ -31,7 +31,7 @@ const CreatePost = () => {
         <div className="flex items-center gap-3">
           <p>{content.length}/100</p>
 
-          <button className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
+          <button className="btn-glow rounded-lg px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-90">
             Post
           </button>
         </div>

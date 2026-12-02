@@ -38,7 +38,7 @@ const Post = ({ post, isLoadingInit, toggleLike, deletePost }: PostProps) => {
   }
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-border/80 border-t-2 border-t-primary/80 bg-card shadow-lg shadow-black/10 transition-colors hover:border-border">
+    <article className="post-card post-card-hover post-sighting group overflow-hidden">
       <div className="space-y-5 p-5 sm:p-6">
         {/* Header */}
         <header className="flex items-center justify-between">

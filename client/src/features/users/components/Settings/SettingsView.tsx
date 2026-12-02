@@ -22,7 +22,7 @@ const SettingsView = ({
   if (!user) return null;
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex min-h-0 flex-1 flex-col gap-8 overflow-y-auto">
       {/* Page heading */}
       <div className="flex flex-col gap-1">
         <h1 className="font-heading text-2xl text-foreground">

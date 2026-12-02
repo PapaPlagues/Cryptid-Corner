@@ -6,7 +6,7 @@ import {
   SquarePen,
   LogOut,
 } from "lucide-react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { useAuthStore } from "@/features/auth/stores/auth.store.js";
 import {
   Sidebar,
@@ -23,6 +23,7 @@ import {
 
 const AppSidebar = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
@@ -34,36 +35,37 @@ const AppSidebar = () => {
 
   const navItems = [
     { title: "Home", icon: Home, url: "/" },
-    { title: "Messages", icon: MessageCircle, url: "/messages" },
+    { title: "Messages", icon: MessageCircle, url: "/chat" },
     { title: "Profile", icon: User, url: `/users/${user?.id}` },
     { title: "Users", icon: UserGroup, url: "/users" },
     { title: "Edit", icon: SquarePen, url: "/settings" },
   ];
 
   return (
-    <Sidebar className="w-50 flex items-c">
-      <SidebarHeader className="items-center pt-6">
-        <div className="w-full text-center border-b-2 border-border pb-4">
-          <h3 className="font-heading text-3xl font-bold">
-            <span className="text-primary">CRYPTID</span> CORNER
-          </h3>
+    <Sidebar collapsible="none" className="w-20 border-r border-border/80 bg-card">
+      <SidebarHeader className="items-center px-2 pt-5">
+        <div className="flex size-11 items-center justify-center rounded-full border-2 border-primary/40 bg-background shadow-[0_0_18px_rgb(198_40_53_/_0.22)]">
+          <span className="text-sm font-black text-primary">CC</span>
         </div>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="px-2 pt-3">
         <SidebarGroup>
-          <SidebarGroupLabel>Explore</SidebarGroupLabel>
+          <SidebarGroupLabel className="sr-only">Explore</SidebarGroupLabel>
 
           <SidebarGroupContent>
-            <SidebarMenu>
+            <SidebarMenu className="gap-2">
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton
                     tooltip={item.title}
+                    size="lg"
+                    isActive={location.pathname === item.url}
+                    className="h-12 w-full justify-center rounded-lg px-0 text-text-secondary data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:shadow-[0_0_18px_rgb(198_40_53_/_0.45)]"
                     render={<Link to={item.url} />}
                   >
-                    <item.icon />
-                    <span>{item.title}</span>
+                    <item.icon className="size-5" />
+                    <span className="sr-only">{item.title}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
@@ -72,13 +74,18 @@ const AppSidebar = () => {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter>
+      <SidebarFooter className="px-2 pb-4">
         {user && (
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Logout" onClick={handleLogout}>
-                <LogOut />
-                <span>Logout</span>
+              <SidebarMenuButton
+                tooltip="Logout"
+                size="lg"
+                className="h-12 w-full justify-center rounded-lg px-0 text-text-secondary"
+                onClick={handleLogout}
+              >
+                <LogOut className="size-5" />
+                <span className="sr-only">Logout</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

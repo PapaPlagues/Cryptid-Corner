@@ -39,7 +39,7 @@ const UserProfileView = ({
 
   return (
     <Scrollable
-      className="flex flex-1 flex-col"
+      className="frame-scrollbar flex flex-1 flex-col"
       hasMore={hasNextPage}
       isLoadingMore={isLoadingNextPage}
       onReachBottom={loadMore}

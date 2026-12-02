@@ -14,7 +14,7 @@ const IncrementButton = ({
   count,
   icon: Icon,
   isActive = false,
-  activeClassName = "text-red-500",
+  activeClassName = "text-primary-light",
 }: IncrementButtonProps) => {
   return (
     <Button

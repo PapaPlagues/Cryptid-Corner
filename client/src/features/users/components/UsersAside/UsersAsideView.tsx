@@ -1,7 +1,7 @@
 import { UsersAsideList } from "@/features/users/components/UsersAside/UsersAsideList.js";
 import type { User } from "@/shared/types/user.types.js";
 import { Link } from "react-router";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Skeleton } from "@/shared/components/ui/skeleton.js";
 
 type UsersAsideViewProps = {
@@ -12,13 +12,9 @@ type UsersAsideViewProps = {
 const UsersAsideView = ({ users, isLoadingUsers }: UsersAsideViewProps) => {
   return (
     <section className="flex w-full flex-col gap-4">
-      <header className="flex flex-col gap-1 border-b border-border/70 pb-3">
-        <p className="flex items-center gap-1.5 text-xs font-semibold tracking-widest text-primary uppercase">
-          <Sparkles className="size-3.5" aria-hidden="true" />
-          Community
-        </p>
-        <h2 className="font-heading text-xl font-semibold text-foreground">
-          People to discover
+      <header className="flex flex-col gap-1 border-b border-primary/40 pb-3">
+        <h2 className="font-display text-base text-primary-light">
+          Fellow Watchers
         </h2>
         <p className="text-xs leading-relaxed text-text-secondary">
           Meet more of the curious.
@@ -50,7 +46,7 @@ const UsersAsideView = ({ users, isLoadingUsers }: UsersAsideViewProps) => {
 
       <Link
         to="/users"
-        className="group flex items-center justify-center gap-2 rounded-lg border border-border/70 bg-secondary/40 px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="btn-glow group flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         Explore the community
         <ArrowRight

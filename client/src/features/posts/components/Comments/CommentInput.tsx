@@ -32,7 +32,7 @@ const CommentInput = ({
         value={content}
         onChange={(e) => setContent(e.target.value)}
         disabled={isSubmitting}
-        className="h-11 rounded-xl border-border/70 bg-background/75 px-4 shadow-none placeholder:text-muted-foreground/80 focus-visible:bg-background"
+        className="h-11 rounded-xl border-border bg-field px-4 shadow-none placeholder:text-muted-foreground/80"
       />
 
       <button
