@@ -3,6 +3,8 @@ import { Input } from "@/shared/components/ui/input";
 import { RefreshButton } from "@/shared/components/RefreshButton.js";
 import { ChatsList } from "@/features/chat/components/ChatsList.js";
 import { SquarePen } from "lucide-react";
+import { CreateChatModal } from "@/features/chat/components/CreateChatModal/";
+import { useState } from "react";
 
 const SectionHeading = ({
   children,
@@ -20,6 +22,10 @@ const SectionHeading = ({
 );
 
 const ChatsView = () => {
+  const [isCreateChatModalOpen, setIsCreateChatModalOpen] = useState(false);
+  const openCreateChatModal = () => setIsCreateChatModalOpen(true);
+  const closeCreateChatModal = () => setIsCreateChatModalOpen(false);
+
   return (
     <div className="panel relative flex h-full w-full flex-col overflow-hidden">
       <SimpleBar className="h-full">
@@ -31,6 +37,7 @@ const ChatsView = () => {
             <button
               type="button"
               aria-label="New message"
+              onClick={openCreateChatModal}
               className="flex size-10 items-center justify-center rounded-[10px] border border-border bg-card text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               <SquarePen />
@@ -58,6 +65,10 @@ const ChatsView = () => {
           </section>
         </div>
       </SimpleBar>
+      <CreateChatModal
+        open={isCreateChatModalOpen}
+        closeModal={closeCreateChatModal}
+      />
     </div>
   );
 };
