@@ -1,7 +1,17 @@
+import { Chats } from "@/features/chat/components/Chats/";
+import { Chat } from "@/features/chat/components/Chat/";
+
 const ChatPage = () => {
   return (
     <div>
-      <p>Chat Page 1</p>
+      <aside>
+        <Chats />
+      </aside>
+      <div>
+        <main>
+          <Chat />
+        </main>
+      </div>
     </div>
   );
 };

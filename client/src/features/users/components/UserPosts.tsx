@@ -1,5 +1,6 @@
 import { Posts } from "@/features/posts/components/Posts.js";
 import { RotateCw } from "lucide-react";
+import { RefreshButton } from "@/shared/components/RefreshButton.js";
 
 const UserPosts = ({
   posts,
@@ -18,15 +19,7 @@ const UserPosts = ({
           <p>Posts</p>
         </div>
 
-        <button
-          type="button"
-          onClick={refetchPosts}
-          disabled={isLoadingInit}
-          className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-          aria-label="Refresh feed"
-        >
-          <RotateCw size={20} />
-        </button>
+        <RefreshButton onClick={refetchPosts} disabled={isLoadingInit} />
       </div>
 
       <div>

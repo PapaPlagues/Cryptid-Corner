@@ -3,6 +3,7 @@ import { Posts } from "@/features/posts/components/Posts.js";
 import type { Post } from "@/shared/types/post.types.js";
 import { CreatePost } from "@/features/posts/components/CreatePost.js";
 import { Scrollable } from "@/shared/components/Scrollable.js";
+import { RefreshButton } from "@/shared/components/RefreshButton.js";
 
 type PostFeedProps = {
   posts: Post[];
@@ -73,15 +74,7 @@ const PostFeedView = ({
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={refetchPosts}
-            disabled={isLoadingInit}
-            className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            aria-label="Refresh feed"
-          >
-            <RotateCw size={20} />
-          </button>
+          <RefreshButton onClick={refetchPosts} disabled={isLoadingInit} />
         </header>
 
         {/* Create post */}
