@@ -4,6 +4,19 @@ import * as userQueries from "#features/users/user.queries.js";
 import { formatPostData } from "#features/posts/post.service.js";
 import { AuthenticationError } from "#shared/errors/AuthenticationError.js";
 import { DatabaseError } from "#shared/errors/DatabaseError.js";
+import { ValidationError } from "#shared/errors/ValidationErrors.js";
+import { validateInput } from "#shared/middleware/validations.js";
+
+const getOptionalQueryString = (
+  value: unknown,
+  name: string,
+): string | null => {
+  if (value === undefined) return null;
+  if (typeof value !== "string") {
+    throw new ValidationError([{ msg: `${name} must be a string` }]);
+  }
+  return value;
+};
 
 const getPosts = async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -13,10 +26,14 @@ const getPosts = async (req: Request, res: Response, next: NextFunction) => {
       res.status(401).json({ error: "Authentication required" });
       return;
     }
+    validateInput(req);
     const requesterId = requester.id;
-    const authorId = req.query.userId || req.params.userId;
-    const cursor = req.query.cursor ? req.query.cursor : null;
-    const limit = req.query.limit ? req.query.limit : 20;
+    const authorId =
+      getOptionalQueryString(req.query.userId, "userId") ??
+      req.params.userId ??
+      null;
+    const cursor = getOptionalQueryString(req.query.cursor, "cursor");
+    const limit = getOptionalQueryString(req.query.limit, "limit") ?? "20";
     const data = await postQueries.getPosts(
       requesterId,
       authorId,
@@ -43,12 +60,14 @@ const getFollowingPosts = async (
       res.status(401).json({ error: "Authentication required" });
       return;
     }
+    validateInput(req);
     const requesterId = requester.id;
     const following = await userQueries.getFollowing(requesterId, requesterId);
+    if (!following) throw new DatabaseError("User not found", 404);
     const followingIds = following.map((user) => user.id);
 
-    const cursor = req.query.cursor ? req.query.cursor : null;
-    const limit = req.query.limit ? req.query.limit : 20;
+    const cursor = getOptionalQueryString(req.query.cursor, "cursor");
+    const limit = getOptionalQueryString(req.query.limit, "limit") ?? "20";
     const data = await postQueries.getPosts(
       requesterId,
       [requesterId, ...followingIds],
@@ -85,8 +104,16 @@ const createPost = async (req: Request, res: Response, next: NextFunction) => {
   }
 };
 
-const likePost = async (req, res, next) => {
+const likePost = async (
+  req: Request<{ postId: string }>,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
+    if (!req.user) {
+      res.status(401).json({ error: "Authentication required" });
+      return;
+    }
     const userId = req.user.id;
     const { postId } = req.params;
     const post = await postQueries.likePost(userId, postId);
@@ -94,11 +121,20 @@ const likePost = async (req, res, next) => {
     res.json(formattedPost);
   } catch (err) {
     console.error(err);
+    next(err);
   }
 };
 
-const unlikePost = async (req, res, next) => {
+const unlikePost = async (
+  req: Request<{ postId: string }>,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
+    if (!req.user) {
+      res.status(401).json({ error: "Authentication required" });
+      return;
+    }
     const userId = req.user.id;
     const { postId } = req.params;
     const post = await postQueries.unlikePost(userId, postId);
@@ -106,6 +142,7 @@ const unlikePost = async (req, res, next) => {
     res.json(formattedPost);
   } catch (err) {
     console.error(err);
+    next(err);
   }
 };
 

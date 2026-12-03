@@ -22,7 +22,7 @@ const getPublicChats = async () => {
   }
 };
 
-const createPublicChat = async (name) => {
+const createPublicChat = async (name: string) => {
   try {
     const chat = await prisma.chat.create({
       data: {

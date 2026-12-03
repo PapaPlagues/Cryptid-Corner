@@ -1,3 +1,16 @@
+export type UserSelectPayload = {
+  id: string;
+  username: string;
+  bio: string;
+  avatar: string | null;
+  _count: {
+    followers: number;
+    following: number;
+    posts: number;
+  };
+  followers: { id: string }[];
+};
+
 const userSelect = (requesterId: string) => {
   return {
     id: true,

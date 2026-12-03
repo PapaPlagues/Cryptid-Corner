@@ -1,5 +1,6 @@
 import { prisma } from "#db/prisma/prisma.js";
 import { postSelect } from "#features/posts/post.select.js";
+import { DatabaseError } from "#shared/errors/DatabaseError.js";
 
 const getPostById = async (requesterId: string, postId: string) => {
   try {
@@ -13,6 +14,7 @@ const getPostById = async (requesterId: string, postId: string) => {
     return data;
   } catch (err) {
     console.error(err);
+    throw new DatabaseError("Unable to get post");
   }
 };
 
@@ -101,6 +103,7 @@ const likePost = async (requesterId: string, postId: string) => {
     return data;
   } catch (err) {
     console.error(err);
+    throw new DatabaseError("Unable to like post");
   }
 };
 
@@ -122,6 +125,7 @@ const unlikePost = async (requesterId: string, postId: string) => {
     return data;
   } catch (err) {
     console.error(err);
+    throw new DatabaseError("Unable to unlike post");
   }
 };
 
@@ -136,6 +140,7 @@ const deletePost = async (requesterId: string, postId: string) => {
     return data;
   } catch (err) {
     console.error(err);
+    throw new DatabaseError("Unable to delete post");
   }
 };
 export { getPostById, getPosts, createPost, likePost, unlikePost, deletePost };

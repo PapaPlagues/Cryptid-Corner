@@ -2,6 +2,7 @@ import { Router } from "express";
 import * as userController from "#features/users/user.controller.js";
 import * as postController from "#features/posts/post.controller.js";
 import { authenticateToken } from "#shared/middleware/authenticateToken.js";
+import { postQueryValidationsOptional } from "#shared/middleware/validations.js";
 
 const userRouter = Router();
 
@@ -31,6 +32,11 @@ userRouter.delete(
 );
 
 // posts
-userRouter.get("/:userId/posts", authenticateToken, postController.getPosts);
+userRouter.get(
+  "/:userId/posts",
+  authenticateToken,
+  postQueryValidationsOptional,
+  postController.getPosts,
+);
 
 export { userRouter };

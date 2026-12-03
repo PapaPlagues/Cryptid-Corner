@@ -9,7 +9,7 @@ import {
 import { DatabaseError } from "#shared/errors/DatabaseError.js";
 
 // Chats
-const getChats = async (userId) => {
+const getChats = async (userId: string) => {
   try {
     const data = await prisma.chat.findMany({
       where: {
@@ -33,7 +33,7 @@ const getChats = async (userId) => {
 };
 
 // Chat
-const createChat = async (name, userIdArray) => {
+const createChat = async (name: string | null, userIdArray: string[]) => {
   try {
     const sortedIds = userIdArray.sort();
     const signature = sortedIds.join(":");
@@ -60,7 +60,9 @@ const createChat = async (name, userIdArray) => {
   }
 };
 
-const getChatBySignature = async (userIdArray) => {
+const getChatBySignature = async (
+  userIdArray: string[] | null | undefined,
+) => {
   try {
     if (!userIdArray || !Array.isArray(userIdArray)) return null;
     const signature = userIdArray.sort().join(":");
@@ -75,7 +77,7 @@ const getChatBySignature = async (userIdArray) => {
   }
 };
 
-const getChatMetadata = async (chatId) => {
+const getChatMetadata = async (chatId: string) => {
   try {
     const data = await prisma.chat.findFirst({
       where: {
@@ -89,7 +91,11 @@ const getChatMetadata = async (chatId) => {
   }
 };
 
-const updateChatName = async (chatId, name, userId) => {
+const updateChatName = async (
+  chatId: string,
+  name: string | null,
+  userId: string,
+) => {
   try {
     const chat = await prisma.chat.update({
       where: {
@@ -110,7 +116,7 @@ const updateChatName = async (chatId, name, userId) => {
   }
 };
 
-const deleteChat = async (chatId) => {
+const deleteChat = async (chatId: string) => {
   try {
     const data = await prisma.chat.delete({
       where: {
@@ -125,7 +131,11 @@ const deleteChat = async (chatId) => {
 };
 
 // Messages
-const createChatMessage = async (chatId, senderId, content) => {
+const createChatMessage = async (
+  chatId: string,
+  senderId: string,
+  content: string,
+) => {
   try {
     const message = await prisma.message.create({
       data: {
@@ -146,7 +156,7 @@ const createChatMessage = async (chatId, senderId, content) => {
   }
 };
 
-const getChatMessages = async (chatId) => {
+const getChatMessages = async (chatId: string) => {
   try {
     const data = await prisma.chat.findFirst({
       where: {

@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import { uploadAvatar } from "#shared/adapters/supabase.client.js";
+import { DatabaseError } from "#shared/errors/DatabaseError.js";
 import * as userQueries from "#features/users/user.queries.js";
 import { formatUser } from "#features/users/user.service.js";
 
@@ -44,6 +45,7 @@ const getUser = async (
     }
 
     const user = await userQueries.getUserById(requesterId, userId);
+    if (!user) throw new DatabaseError("User not found", 404);
     const formattedUser = formatUser(user);
 
     res.json(formattedUser);
@@ -64,6 +66,7 @@ const getCurrentUser = async (
     }
 
     const user = await userQueries.getUserById(req.user.id, req.user.id);
+    if (!user) throw new DatabaseError("User not found", 404);
     const formattedUser = formatUser(user);
 
     res.json(formattedUser);
@@ -134,6 +137,7 @@ const getFollowing = async (
     const requesterId = req.user.id;
     const { userId } = req.params;
     const following = await userQueries.getFollowing(requesterId, userId);
+    if (!following) throw new DatabaseError("User not found", 404);
     const formattedFollowing = following.map((follow) => formatUser(follow));
     res.json({
       data: formattedFollowing,
@@ -156,6 +160,7 @@ const getFollowers = async (
     const requesterId = req.user.id;
     const { userId } = req.params;
     const followers = await userQueries.getFollowers(requesterId, userId);
+    if (!followers) throw new DatabaseError("User not found", 404);
     const formattedFollowers = followers.map((follow) => formatUser(follow));
     res.json({
       data: formattedFollowers,
@@ -178,6 +183,7 @@ const followUser = async (
     const requesterId = req.user.id;
     const { userId: followingId } = req.params;
     const user = await userQueries.followUser(requesterId, followingId);
+    if (!user) throw new DatabaseError("User not found", 404);
     const formattedUser = formatUser(user);
 
     res.json(formattedUser);
@@ -199,6 +205,7 @@ const unfollowUser = async (
     const requesterId = req.user.id;
     const { userId: followingId } = req.params;
     const user = await userQueries.unfollowUser(requesterId, followingId);
+    if (!user) throw new DatabaseError("User not found", 404);
     const formattedUser = formatUser(user);
 
     res.json(formattedUser);

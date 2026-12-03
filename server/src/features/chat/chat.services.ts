@@ -1,28 +1,56 @@
 import { CHAT_TYPE } from "#db/generated/prisma/enums.js";
 
-const isUserAuthorizedForChat = (chat, userId) => {
+type ChatUser = {
+  id: string;
+  username: string;
+  avatar: string | null;
+};
+
+type ChatMetadata = {
+  type: (typeof CHAT_TYPE)[keyof typeof CHAT_TYPE];
+  name: string | null;
+  avatar: string | null;
+  users: ChatUser[];
+};
+
+type ChatWithLatestMessage = ChatMetadata & {
+  latestMessage: unknown;
+};
+
+const isUserAuthorizedForChat = (
+  chat: Pick<ChatMetadata, "type" | "users">,
+  userId: string,
+): boolean => {
   if (chat.type == CHAT_TYPE.PUBLIC) return true;
   const isUserInChat = chat.users.some((user) => user.id == userId);
   return isUserInChat;
 };
 
 // Formating Chat meta data object
-const setAvatar = (userId, chat) => {
+const setAvatar = <T extends ChatMetadata>(
+  userId: string,
+  chat: T,
+): T => {
   if (chat.users.length == 1) {
-    chat.avatar = chat.users[0].avatar;
+    const onlyUser = chat.users[0];
+    if (onlyUser) chat.avatar = onlyUser.avatar;
   }
   if (chat.users.length == 2) {
     const otherUsers = chat.users.find((user) => user.id != userId);
-    chat.avatar = otherUsers.avatar;
+    if (otherUsers) chat.avatar = otherUsers.avatar;
   }
   return chat;
 };
 
-const setChatName = (userId, chat) => {
+const setChatName = <T extends ChatMetadata>(
+  userId: string,
+  chat: T,
+): T => {
   if (!chat.name || chat.name == "") {
+    const onlyUser = chat.users[0];
     chat.name =
-      chat.users.length == 1
-        ? chat.users[0].username
+      chat.users.length == 1 && onlyUser
+        ? onlyUser.username
         : chat.users
             .filter((user) => user.id != userId)
             .map((user) => user.username)
@@ -31,13 +59,18 @@ const setChatName = (userId, chat) => {
   return chat;
 };
 
-const formatChatMetadata = (chat, userId) => {
+const formatChatMetadata = <T extends ChatMetadata>(
+  chat: T,
+  userId: string,
+): T => {
   const namedChat = setChatName(userId, chat);
   const avatarChat = setAvatar(userId, namedChat);
   return avatarChat;
 };
 
-const sortChatsByLatest = (chats) => {
+const sortChatsByLatest = <T extends ChatWithLatestMessage>(
+  chats: T[],
+): T[] => {
   if (!chats || chats.length == 0) return chats;
   const messageIndex = chats.findIndex((chat) => chat.latestMessage);
   const orderedData =

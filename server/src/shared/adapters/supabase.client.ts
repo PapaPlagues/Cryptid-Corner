@@ -19,7 +19,7 @@ const getPublicUrl = (bucket: string, path: string): string => {
   return data.publicUrl;
 };
 
-const getPostMediaFolder = (userId, postId) => {
+const getPostMediaFolder = (userId: string, postId: string): string => {
   return `user-${userId}/post-${postId}`;
 };
 
@@ -76,24 +76,35 @@ const uploadAvatar = async (
   return uploadFile(folderPath, file, AVATAR_BUCKET);
 };
 
-const uploadPostMedia = async (userId, postId, file) => {
+const uploadPostMedia = async (
+  userId: string,
+  postId: string,
+  file: Express.Multer.File,
+): Promise<string> => {
   try {
     const folderPath = getPostMediaFolder(userId, postId);
-    const fileUrl = uploadFile(folderPath, file, POSTS_BUCKET);
+    const fileUrl = await uploadFile(folderPath, file, POSTS_BUCKET);
     return fileUrl;
   } catch (error) {
     throw new SupabaseError("Unable to upload post media");
   }
 };
 
-const deletePostMedia = async (userId, postId) => {
+const deletePostMedia = async (
+  userId: string,
+  postId: string,
+): Promise<void> => {
   try {
     // fetch file names to delete
     const folderPath = getPostMediaFolder(userId, postId);
-    const { data: fileList } = await supabase.storage
+    const { data: fileList, error: listError } = await supabase.storage
       .from(POSTS_BUCKET)
       .list(folderPath);
+    if (listError || !fileList) {
+      throw new SupabaseError("Unable to list post media");
+    }
     const filesToRemove = fileList.map((file) => `${folderPath}/${file.name}`);
+    if (filesToRemove.length === 0) return;
     // delete files
     const { error: deleteError } = await supabase.storage
       .from(POSTS_BUCKET)

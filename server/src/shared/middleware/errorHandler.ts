@@ -18,7 +18,7 @@ const errorHandler = (
     });
   }
 
-  res.status(500).json(error);
+  return res.status(500).json(error);
 };
 
 const error404Handler = (req: Request, res: Response, next: NextFunction) => {

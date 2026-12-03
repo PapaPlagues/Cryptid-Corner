@@ -1,5 +1,7 @@
 import { prisma } from "#db/prisma/prisma.js";
+import { DatabaseError } from "#shared/errors/DatabaseError.js";
 import { userSelect } from "./user.select.js";
+import type { UserSelectPayload } from "./user.select.js";
 
 const createUser = async (username: string, password: string) => {
   try {
@@ -95,7 +97,10 @@ const updateAvatar = async (requesterId: string, avatarSrc: string) => {
   }
 };
 
-const getFollowing = async (requesterId: string, userId: string) => {
+const getFollowing = async (
+  requesterId: string,
+  userId: string,
+): Promise<UserSelectPayload[] | null> => {
   try {
     const data = await prisma.user.findFirst({
       where: {
@@ -107,13 +112,17 @@ const getFollowing = async (requesterId: string, userId: string) => {
         },
       },
     });
-    return data?.following;
+    return data ? data.following : null;
   } catch (err) {
     console.error(err);
+    throw new DatabaseError("Unable to get following users");
   }
 };
 
-const getFollowers = async (requesterId: string, userId: string) => {
+const getFollowers = async (
+  requesterId: string,
+  userId: string,
+): Promise<UserSelectPayload[] | null> => {
   try {
     const data = await prisma.user.findFirst({
       where: {
@@ -125,14 +134,29 @@ const getFollowers = async (requesterId: string, userId: string) => {
         },
       },
     });
-    return data?.followers;
+    return data ? data.followers : null;
   } catch (err) {
     console.error(err);
+    throw new DatabaseError("Unable to get followers");
   }
 };
 
-const followUser = async (requesterId: string, followingId: string) => {
+const followUser = async (
+  requesterId: string,
+  followingId: string,
+): Promise<UserSelectPayload | null> => {
   try {
+    const target = await prisma.user.findUnique({
+      where: {
+        id: followingId,
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!target) return null;
+
     await prisma.user.update({
       data: {
         following: {
@@ -154,11 +178,26 @@ const followUser = async (requesterId: string, followingId: string) => {
     return data;
   } catch (err) {
     console.error(err);
+    throw new DatabaseError("Unable to follow user");
   }
 };
 
-const unfollowUser = async (requesterId: string, followingId: string) => {
+const unfollowUser = async (
+  requesterId: string,
+  followingId: string,
+): Promise<UserSelectPayload | null> => {
   try {
+    const target = await prisma.user.findUnique({
+      where: {
+        id: followingId,
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!target) return null;
+
     await prisma.user.update({
       data: {
         following: {
@@ -180,6 +219,7 @@ const unfollowUser = async (requesterId: string, followingId: string) => {
     return data;
   } catch (err) {
     console.error(err);
+    throw new DatabaseError("Unable to unfollow user");
   }
 };
 
