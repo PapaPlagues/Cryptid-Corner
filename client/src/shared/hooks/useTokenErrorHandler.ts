@@ -1,6 +1,6 @@
 import { useCallback, useContext } from "react";
 import { ApiError } from "@/shared/errors/ApiError.js";
-import { ToastContext } from "../providers/ToastProvider.jsx";
+import { ToastContext } from "../providers/ToastContext.js";
 import { useAuthStore } from "@/features/auth/stores/auth.store.js";
 
 const useTokenErrorHandler = () => {
@@ -9,7 +9,7 @@ const useTokenErrorHandler = () => {
 
   // handle token not found and token authentication errors
   const handleTokenErrors = useCallback(
-    (error) => {
+    (error: unknown) => {
       const isAuthenticationError =
         typeof error === "object" &&
         error !== null &&
@@ -22,7 +22,10 @@ const useTokenErrorHandler = () => {
       ) {
         toastTemp("Session expired. Please log in again", true);
         logout();
+        return true;
       }
+
+      return false;
     },
     [toastTemp, logout],
   );

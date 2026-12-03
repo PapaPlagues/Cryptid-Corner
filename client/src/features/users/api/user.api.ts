@@ -21,9 +21,10 @@ const fetchUser = async (
   return data;
 };
 
-const fetchUsers = async () => {
+const fetchUsers = async (signal?: AbortSignal) => {
   const data = await request("api/users", {
     method: "GET",
+    signal,
   });
 
   return data;

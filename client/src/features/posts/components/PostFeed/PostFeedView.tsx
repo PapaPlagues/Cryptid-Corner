@@ -1,17 +1,24 @@
-import { RotateCw } from "lucide-react";
 import { Posts } from "@/features/posts/components/Posts.js";
 import type { Post } from "@/shared/types/post.types.js";
 import { CreatePost } from "@/features/posts/components/CreatePost.js";
 import { Scrollable } from "@/shared/components/Scrollable.js";
 import { RefreshButton } from "@/shared/components/RefreshButton.js";
 
+type FeedType = "all" | "following";
+
 type PostFeedProps = {
   posts: Post[];
   isLoadingInit: boolean;
   isLoadingNextPage: boolean;
+  isDeletingPost: boolean;
+  isLoadingLike: boolean;
   hasNextPage: boolean;
+  deletePost: (postId: string) => Promise<void>;
+  toggleLike: (postId: string, hasLiked: boolean) => void;
   refetchPosts: () => Promise<void>;
   loadMore: () => Promise<void>;
+  feedType: FeedType;
+  setFeedType: (feedType: FeedType) => void;
 };
 
 const PostFeedView = ({
@@ -28,7 +35,7 @@ const PostFeedView = ({
   feedType,
   setFeedType,
 }: PostFeedProps) => {
-  const handleFeedChange = (type) => {
+  const handleFeedChange = (type: FeedType) => {
     setFeedType(type);
     refetchPosts();
   };
@@ -74,7 +81,7 @@ const PostFeedView = ({
             </button>
           </div>
 
-          <RefreshButton onClick={refetchPosts} disabled={isLoadingInit} />
+          <RefreshButton onClick={refetchPosts} isDisabled={isLoadingInit} />
         </header>
 
         {/* Create post */}
@@ -89,11 +96,8 @@ const PostFeedView = ({
           isLoadingNextPage={isLoadingNextPage}
           isDeletingPost={isDeletingPost}
           isLoadingLike={isLoadingLike}
-          hasNextPage={hasNextPage}
           deletePost={deletePost}
           toggleLike={toggleLike}
-          refetchPosts={refetchPosts}
-          loadMore={loadMore}
         />
       </section>
     </Scrollable>

@@ -8,7 +8,7 @@ import {
   fetchPostsFeed,
 } from "@/features/posts/api/posts.api.js";
 import type { Post } from "@/shared/types/post.types.js";
-import type { CreatePostData } from "../api/posts.api";
+import type { CreatePostData } from "../api/posts.api.js";
 
 type PostsResponse = {
   posts: Post[];
@@ -31,7 +31,17 @@ type PostState = {
   isLoadingLike: boolean;
   feedType: FeedType;
 
-  getPosts: (limit?: number, userId?: string | null) => Promise<void>;
+  fetchData: (
+    signal: AbortSignal | undefined,
+    cursor: string | null,
+    limit: number,
+    userId?: string | null,
+  ) => Promise<PostsResponse>;
+  getPosts: (
+    limit?: number,
+    userId?: string | null,
+    signal?: AbortSignal,
+  ) => Promise<void>;
   getNextPage: (limit?: number, userId?: string | null) => Promise<void>;
   createPost: (postData: CreatePostData) => Promise<void>;
   deletePost: (postId: string) => Promise<void>;
@@ -65,21 +75,20 @@ const usePostStore = create<PostState>((set, get) => ({
     return fetchPosts(signal, cursor, limit);
   },
 
-  getPosts: async (limit = 20, userId = null) => {
+  getPosts: async (limit = 20, userId = null, signal) => {
     set({ isLoadingInit: true });
     const { fetchData } = get();
 
     try {
-      const data: PostsResponse = await fetchData(null, null, limit, userId);
+      const data = await fetchData(signal, null, limit, userId);
+      if (signal?.aborted) return;
       set({
         posts: data.posts,
         hasNextPage: data.meta.hasNextPage,
         endCursor: data.meta.endCursor,
       });
-    } catch (err) {
-      console.error(err);
     } finally {
-      set({ isLoadingInit: false });
+      if (!signal?.aborted) set({ isLoadingInit: false });
     }
   },
 
@@ -90,7 +99,7 @@ const usePostStore = create<PostState>((set, get) => ({
     const { fetchData } = get();
     try {
       const data: PostsResponse = await fetchData(
-        null,
+        undefined,
         endCursor,
         limit,
         userId,
@@ -101,8 +110,6 @@ const usePostStore = create<PostState>((set, get) => ({
         hasNextPage: data.meta.hasNextPage,
         endCursor: data.meta.endCursor,
       }));
-    } catch (err) {
-      console.error(err);
     } finally {
       set({ isLoadingNextPage: false });
     }
@@ -118,8 +125,6 @@ const usePostStore = create<PostState>((set, get) => ({
       set((state) => ({
         posts: [post, ...state.posts],
       }));
-    } catch (err) {
-      console.error(err);
     } finally {
       set({ isCreatingPost: false });
     }
@@ -134,8 +139,6 @@ const usePostStore = create<PostState>((set, get) => ({
       set((state) => ({
         posts: state.posts.filter((post) => post.id !== postId),
       }));
-    } catch (err) {
-      console.error(err);
     } finally {
       set({ isDeletingPost: false });
     }
@@ -152,8 +155,6 @@ const usePostStore = create<PostState>((set, get) => ({
           post.id === postId ? updatedPost : post,
         ),
       }));
-    } catch (err) {
-      console.error(err);
     } finally {
       set({ isLoadingLike: false });
     }
@@ -170,8 +171,6 @@ const usePostStore = create<PostState>((set, get) => ({
           post.id === postId ? updatedPost : post,
         ),
       }));
-    } catch (err) {
-      console.error(err);
     } finally {
       set({ isLoadingLike: false });
     }

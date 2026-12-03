@@ -1,5 +1,10 @@
-import { useState } from "react";
-import { Send } from "lucide-react";
+import { Fragment, useState } from "react";
+import { Link } from "react-router";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/shared/components/ui/avatar.js";
 import { Button } from "@/shared/components/ui/button.js";
 import { Textarea } from "@/shared/components/ui/textarea.js";
 import type { Chat, Message } from "@/shared/types/chat.types.js";
@@ -9,14 +14,32 @@ type ChatViewProps = {
   messages: Message[];
   isLoading: boolean;
   isConnected: boolean;
+  currentUserId?: string;
   onSendMessage: (content: string) => Promise<void>;
 };
+
+const getDateLabel = (date: Date) => {
+  if (date.toDateString() === new Date().toDateString()) return "Today";
+
+  return date.toLocaleDateString(undefined, {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+};
+
+const formatMessageTime = (sendTime: string) =>
+  new Date(sendTime).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit",
+  });
 
 const ChatView = ({
   chat,
   messages,
   isLoading,
   isConnected,
+  currentUserId,
   onSendMessage,
 }: ChatViewProps) => {
   const [content, setContent] = useState("");
@@ -44,46 +67,112 @@ const ChatView = ({
   };
 
   return (
-    <section className="panel flex h-full min-h-0 flex-col overflow-hidden">
-      <header className="border-b border-border px-5 py-4">
-        <h2 className="font-display text-xl tracking-wide">
-          {chat?.name || "Conversation"}
-        </h2>
-        {chat && (
-          <p className="mt-1 text-sm text-muted-foreground">
-            {chat.users.map((user) => user.username).join(", ")}
-          </p>
-        )}
+    <section className="flex h-full min-h-0 flex-col gap-2 overflow-hidden">
+      <header className="flex h-16 shrink-0 items-center gap-3 rounded-xl border border-border bg-panel px-4">
+        <Avatar size="lg">
+          {chat?.avatar && <AvatarImage src={chat.avatar} alt="" />}
+          <AvatarFallback>
+            {(chat?.name || "C").charAt(0).toUpperCase()}
+          </AvatarFallback>
+        </Avatar>
+        <div className="min-w-0">
+          <h2 className="truncate font-display text-xl tracking-wide">
+            {chat?.name || "Conversation"}
+          </h2>
+          {chat && (
+            <p className="truncate text-sm text-muted-foreground">
+              {chat.users
+                .filter((user) => user.id !== currentUserId)
+                .map((user) => user.username)
+                .join(", ")}
+            </p>
+          )}
+        </div>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-5">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-xl border border-border bg-field p-3 sm:p-4">
         {isLoading ? (
           <p className="text-sm text-muted-foreground">Loading messages...</p>
         ) : messages.length === 0 ? (
           <p className="text-sm text-muted-foreground">No messages yet.</p>
         ) : (
-          messages.map((message) => (
-            <article
-              key={message.id}
-              className="max-w-[80%] rounded-xl border border-border bg-card px-4 py-3"
-            >
-              <p className="mb-1 text-xs text-muted-foreground">
-                {message.sender.username}
-              </p>
-              <p className="whitespace-pre-wrap break-words">{message.content}</p>
-            </article>
-          ))
+          messages.map((message, index) => {
+            const date = new Date(message.sendTime);
+            const previousDate =
+              index > 0 ? new Date(messages[index - 1].sendTime) : null;
+            const showDate =
+              !previousDate ||
+              date.toDateString() !== previousDate.toDateString();
+            const isOwnMessage = message.sender.id === currentUserId;
+
+            return (
+              <Fragment key={message.id}>
+                {showDate && (
+                  <div className="my-2 flex justify-center">
+                    <span className="date-pill">{getDateLabel(date)}</span>
+                  </div>
+                )}
+                <div
+                  className={`flex w-full items-end gap-2 ${
+                    isOwnMessage ? "justify-end" : "justify-start"
+                  }`}
+                >
+                  {!isOwnMessage && (
+                    <Link
+                      to={`/users/${message.sender.id}`}
+                      aria-label={`View ${message.sender.username}'s profile`}
+                      title={`View ${message.sender.username}'s profile`}
+                      className="mb-5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <Avatar size="sm">
+                        {message.sender.avatar && (
+                          <AvatarImage src={message.sender.avatar} alt="" />
+                        )}
+                        <AvatarFallback>
+                          {message.sender.username.charAt(0).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                    </Link>
+                  )}
+                  <div
+                    className={`flex max-w-[80%] flex-col ${
+                      isOwnMessage ? "items-end" : "items-start"
+                    }`}
+                  >
+                    <article
+                      className={`${
+                        isOwnMessage ? "bubble-out" : "bubble-in"
+                      } text-xs`}
+                    >
+                      {!isOwnMessage && chat?.type !== "PRIVATE" && (
+                        <p className="mb-1 text-xs text-muted-foreground">
+                          {message.sender.username}
+                        </p>
+                      )}
+                      <p className="whitespace-pre-wrap break-words">
+                        {message.content}
+                      </p>
+                    </article>
+                    <time className="mt-1 px-1 text-[9px] text-muted-foreground">
+                      {formatMessageTime(message.sendTime)}
+                      {isOwnMessage && ` · ${message.sender.username}`}
+                    </time>
+                  </div>
+                </div>
+              </Fragment>
+            );
+          })
         )}
       </div>
 
       {!isConnected && (
-        <p className="px-4 pb-2 text-sm text-muted-foreground">
+        <p className="px-1 text-[11px] text-muted-foreground">
           Connecting to chat...
         </p>
       )}
       <form
         onSubmit={handleSubmit}
-        className="flex items-end gap-3 border-t border-border p-4"
+        className="flex items-center gap-2 px-1 pb-1"
       >
         <Textarea
           value={content}
@@ -92,19 +181,18 @@ const ChatView = ({
           maxLength={250}
           rows={1}
           aria-label="Message"
-          className="max-h-32 min-h-11 resize-y bg-field"
+          className="h-9 min-h-9 max-h-24 resize-none rounded-lg border-input bg-background px-3 py-2 text-xs placeholder:text-muted-foreground"
         />
         <Button
           type="submit"
-          size="icon"
-          aria-label="Send message"
+          className="btn-glow h-9 rounded-lg px-4 font-display text-xs tracking-wider"
           disabled={!isConnected || !content.trim() || isSending}
         >
-          <Send />
+          {isSending ? "Sending" : "Send"}
         </Button>
       </form>
       {sendError && (
-        <p role="alert" className="px-4 pb-3 text-sm text-destructive">
+        <p role="alert" className="px-2 pb-1 text-xs text-destructive">
           {sendError}
         </p>
       )}

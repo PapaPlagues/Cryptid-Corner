@@ -2,6 +2,8 @@ import { UserProfileView } from "@/features/users/components/UserProfile/UserPro
 import { useUser } from "@/features/users/hooks/useUser.js";
 import { usePosts } from "@/features/posts/hooks/usePosts.js";
 import { useUserStore } from "@/features/users/stores/users.store.js";
+import { useContext } from "react";
+import { ToastContext } from "@/shared/providers/ToastContext.js";
 
 type UserProfileContainerProps = {
   userId: string;
@@ -11,6 +13,7 @@ const UserProfileContainer = ({ userId }: UserProfileContainerProps) => {
   const followUser = useUserStore((state) => state.followUser);
   const unfollowUser = useUserStore((state) => state.unfollowUser);
   const isLoadingFollow = useUserStore((state) => state.isLoadingFollow);
+  const { toastTemp } = useContext(ToastContext);
 
   const {
     user,
@@ -22,21 +25,37 @@ const UserProfileContainer = ({ userId }: UserProfileContainerProps) => {
     posts,
     isLoadingInit,
     isLoadingNextPage,
+    isDeletingPost,
     hasNextPage,
     isLoadingLike,
+    deletePost,
     toggleLike,
     refetchPosts,
     loadMore,
   } = usePosts(10, userId);
 
   const handleFollowUser = async (userId: string) => {
-    await followUser(userId);
-    await refetchUser();
+    try {
+      await followUser(userId);
+      await refetchUser();
+    } catch (error) {
+      void toastTemp(
+        error instanceof Error ? error.message : "Unable to follow user.",
+        true,
+      );
+    }
   };
 
   const handleUnfollowUser = async (userId: string) => {
-    await unfollowUser(userId);
-    await refetchUser();
+    try {
+      await unfollowUser(userId);
+      await refetchUser();
+    } catch (error) {
+      void toastTemp(
+        error instanceof Error ? error.message : "Unable to unfollow user.",
+        true,
+      );
+    }
   };
 
   return (
@@ -47,7 +66,9 @@ const UserProfileContainer = ({ userId }: UserProfileContainerProps) => {
       handleFollowUser={handleFollowUser}
       handleUnfollowUser={handleUnfollowUser}
       isLoadingFollow={isLoadingFollow}
+      isDeletingPost={isDeletingPost}
       isLoadingLike={isLoadingLike}
+      deletePost={deletePost}
       // User Posts
       posts={posts}
       isLoadingInit={isLoadingInit}

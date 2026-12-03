@@ -10,7 +10,6 @@ import { FollowButton } from "@/features/users/components/FollowButton.js";
 
 type UserInfoProps = {
   user: User;
-  isLoadingUser: boolean;
   handleFollowUser: (userId: string) => Promise<void>;
   handleUnfollowUser: (userId: string) => Promise<void>;
   isLoadingFollow: boolean;
@@ -32,7 +31,6 @@ const UserStatBlock = ({ count, label }: UserStatBlockProps) => {
 
 const UserInfo = ({
   user,
-  isLoadingUser,
   handleFollowUser,
   handleUnfollowUser,
   isLoadingFollow,

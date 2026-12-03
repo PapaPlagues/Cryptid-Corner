@@ -1,5 +1,6 @@
-import { useEffect } from "react";
+import { useCallback, useContext, useEffect } from "react";
 import { usePostStore } from "@/features/posts/stores/posts.store.js";
+import { ToastContext } from "@/shared/providers/ToastContext.js";
 
 const usePosts = (limit = 20, userId: string | null = null) => {
   const posts = usePostStore((state) => state.posts);
@@ -21,17 +22,68 @@ const usePosts = (limit = 20, userId: string | null = null) => {
 
   const hasNextPage = usePostStore((state) => state.hasNextPage);
 
-  const toggleLike = (postId, hasLiked) => {
-    if (hasLiked) {
-      unlikePost(postId);
-    } else {
-      likePost(postId);
-    }
-  };
+  const { toastTemp } = useContext(ToastContext);
+
+  const runWithToast = useCallback(
+    async (
+      action: () => Promise<void>,
+      errorMessage: string,
+      signal?: AbortSignal,
+    ) => {
+      try {
+        await action();
+      } catch (error) {
+        if (signal?.aborted) return;
+        void toastTemp(
+          error instanceof Error ? error.message : errorMessage,
+          true,
+        );
+      }
+    },
+    [toastTemp],
+  );
+
+  const refetchPosts = useCallback(
+    () => runWithToast(() => getPosts(limit, userId), "Unable to fetch posts."),
+    [getPosts, limit, runWithToast, userId],
+  );
+
+  const loadMore = useCallback(
+    () =>
+      runWithToast(
+        () => getNextPage(limit, userId),
+        "Unable to load more posts.",
+      ),
+    [getNextPage, limit, runWithToast, userId],
+  );
+
+  const deletePostWithToast = useCallback(
+    (postId: string) =>
+      runWithToast(() => deletePost(postId), "Unable to delete post."),
+    [deletePost, runWithToast],
+  );
+
+  const toggleLike = useCallback(
+    (postId: string, hasLiked: boolean) => {
+      const updateLike = hasLiked ? unlikePost : likePost;
+      void runWithToast(
+        () => updateLike(postId),
+        "Unable to update post like.",
+      );
+    },
+    [likePost, runWithToast, unlikePost],
+  );
 
   useEffect(() => {
-    getPosts(limit, userId);
-  }, [getPosts, limit, userId]);
+    const controller = new AbortController();
+    void runWithToast(
+      () => getPosts(limit, userId, controller.signal),
+      "Unable to fetch posts.",
+      controller.signal,
+    );
+
+    return () => controller.abort();
+  }, [getPosts, limit, runWithToast, userId]);
 
   return {
     posts,
@@ -41,11 +93,11 @@ const usePosts = (limit = 20, userId: string | null = null) => {
     isLoadingLike,
     feedType,
     hasNextPage,
-    deletePost,
+    deletePost: deletePostWithToast,
     setFeedType,
     toggleLike,
-    refetchPosts: () => getPosts(limit, userId),
-    loadMore: () => getNextPage(limit, userId),
+    refetchPosts,
+    loadMore,
   };
 };
 

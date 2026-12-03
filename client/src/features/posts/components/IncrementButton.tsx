@@ -7,6 +7,7 @@ type IncrementButtonProps = {
   icon: React.ElementType;
   isActive?: boolean;
   activeClassName?: string;
+  disabled?: boolean;
 };
 
 const IncrementButton = ({
@@ -15,6 +16,7 @@ const IncrementButton = ({
   icon: Icon,
   isActive = false,
   activeClassName = "text-primary-light",
+  disabled = false,
 }: IncrementButtonProps) => {
   return (
     <Button
@@ -22,6 +24,7 @@ const IncrementButton = ({
       size="sm"
       className="gap-2 rounded-full px-3 text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground"
       onClick={onClick}
+      disabled={disabled}
     >
       <Icon
         className={`h-4 w-4 transition-colors ${isActive ? activeClassName : ""}`}

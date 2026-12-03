@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Label } from "@/shared/components/ui/label.js";
 import { Textarea } from "@/shared/components/ui/textarea.js";
 import { Button } from "@/shared/components/ui/button.js";
+import type { FormEvent } from "react";
 
 type EditBioSectionProps = {
   bio: string | null;
@@ -19,7 +20,7 @@ const EditBioSection = ({
   const [bioTextArea, setBioTextArea] = useState(bio ?? "");
   const [bioError, setBioError] = useState<string | null>(null);
 
-  const handleEditBio = async (e: SubmitEvent) => {
+  const handleEditBio = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setBioError(null);
     try {

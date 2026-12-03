@@ -1,8 +1,9 @@
 import type { User } from "@/shared/types/user.types.js";
+import type { Post } from "@/shared/types/post.types.js";
 import { UserInfo } from "@/features/users/components/UserInfo.js";
 import { UserPosts } from "@/features/users/components/UserPosts.js";
-import type { Post } from "@/shared/types/post.types.js";
 import { Scrollable } from "@/shared/components/Scrollable.js";
+
 type UserProfileProps = {
   user: User | null;
   isLoadingUser: boolean;
@@ -10,10 +11,14 @@ type UserProfileProps = {
   handleUnfollowUser: (userId: string) => Promise<void>;
   isLoadingFollow: boolean;
   posts: Post[];
-  isLoadingPosts: boolean;
+  isDeletingPost: boolean;
+  isLoadingLike: boolean;
+  isLoadingInit: boolean;
   isLoadingNextPage: boolean;
   hasNextPage: boolean;
-  refetch: () => Promise<void>;
+  deletePost: (postId: string) => Promise<void>;
+  toggleLike: (postId: string, hasLiked: boolean) => void;
+  refetchPosts: () => Promise<void>;
   loadMore: () => Promise<void>;
 };
 
@@ -24,18 +29,20 @@ const UserProfileView = ({
   handleFollowUser,
   handleUnfollowUser,
   isLoadingFollow,
+  isDeletingPost,
   // User Posts
   posts,
   hasNextPage,
   isLoadingInit,
   isLoadingNextPage,
   isLoadingLike,
+  deletePost,
   toggleLike,
   refetchPosts,
   loadMore,
 }: UserProfileProps) => {
-  if (!user) return <p>User not found.</p>;
   if (isLoadingUser) return <p>Loading profile...</p>;
+  if (!user) return <p>User not found.</p>;
 
   return (
     <Scrollable
@@ -47,7 +54,6 @@ const UserProfileView = ({
       {/* User  */}
       <UserInfo
         user={user}
-        isLoadingUser={isLoadingUser}
         handleFollowUser={handleFollowUser}
         handleUnfollowUser={handleUnfollowUser}
         isLoadingFollow={isLoadingFollow}
@@ -57,11 +63,11 @@ const UserProfileView = ({
         posts={posts}
         isLoadingInit={isLoadingInit}
         isLoadingNextPage={isLoadingNextPage}
-        hasNextPage={hasNextPage}
-        refetchPosts={refetchPosts}
-        loadMore={loadMore}
+        isDeletingPost={isDeletingPost}
         isLoadingLike={isLoadingLike}
+        deletePost={deletePost}
         toggleLike={toggleLike}
+        refetchPosts={refetchPosts}
       />
     </Scrollable>
   );

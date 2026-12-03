@@ -24,11 +24,19 @@ type PostProps = {
   post: PostType;
   isLoadingInit: boolean;
   isLoadingLike: boolean;
+  isDeletingPost: boolean;
   toggleLike: (postId: string, hasLiked: boolean) => void;
   deletePost: (postId: string) => Promise<void>;
 };
 
-const Post = ({ post, isLoadingInit, toggleLike, deletePost }: PostProps) => {
+const Post = ({
+  post,
+  isLoadingInit,
+  isLoadingLike,
+  isDeletingPost,
+  toggleLike,
+  deletePost,
+}: PostProps) => {
   const [isShowingComments, setIsShowingComments] = useState(false);
   const currentUserId = useAuthStore((state) => state.user?.id);
   const isAuthor = currentUserId === post.authorId;
@@ -76,6 +84,7 @@ const Post = ({ post, isLoadingInit, toggleLike, deletePost }: PostProps) => {
               <DropdownMenuContent align="end">
                 <DropdownMenuItem
                   className="text-destructive focus:text-destructive"
+                  disabled={isDeletingPost}
                   onClick={() => deletePost(post.id)}
                 >
                   Delete post
@@ -108,6 +117,7 @@ const Post = ({ post, isLoadingInit, toggleLike, deletePost }: PostProps) => {
           onClick={() => toggleLike(post.id, post.hasLiked)}
           icon={Heart}
           isActive={post.hasLiked}
+          disabled={isLoadingLike}
           activeClassName="text-primary"
         />
 

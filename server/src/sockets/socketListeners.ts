@@ -9,13 +9,26 @@ import type { SocketError } from "#shared/errors/SocketError.js";
 
 type SocketCallback = (result?: SocketError) => void;
 
-const handleJoinRoom = (
+const handleJoinRoom = async (
   socket: Socket,
   room: string,
   callback?: SocketCallback,
 ) => {
   if (!room) {
     callback?.(createSocketError(`Unable to join room id: ${room}`));
+    return;
+  }
+
+  try {
+    const chat = await chatQueries.getChatMetadata(room);
+
+    if (!chat || !isUserAuthorizedForChat(chat, socket.data.user.id)) {
+      callback?.(createSocketError("Unable to join chat"));
+      return;
+    }
+  } catch (error) {
+    console.error("Unable to verify chat room membership", error);
+    callback?.(createSocketError("Unable to join chat"));
     return;
   }
 

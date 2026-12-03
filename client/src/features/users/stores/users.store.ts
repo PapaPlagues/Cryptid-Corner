@@ -14,10 +14,11 @@ type UserState = {
   selectedUser: User | null;
   isLoadingUsers: boolean;
   isLoadingUser: boolean;
+  userRequestId: number;
   isLoadingFollow: boolean;
 
-  getUsers: () => Promise<void>;
-  getUser: (userId: string) => Promise<void>;
+  getUsers: (signal?: AbortSignal) => Promise<void>;
+  getUser: (userId: string, signal?: AbortSignal) => Promise<void>;
   followUser: (userId: string) => Promise<void>;
   unfollowUser: (userId: string) => Promise<void>;
 
@@ -28,36 +29,37 @@ type UserState = {
   uploadAvatar: (fileFormData: FormData) => Promise<User>;
 };
 
-const useUserStore = create<UserState>((set) => ({
+const useUserStore = create<UserState>((set, get) => ({
   users: [],
   selectedUser: null,
   isLoadingUsers: false,
   isLoadingUser: false,
+  userRequestId: 0,
 
-  getUsers: async () => {
+  getUsers: async (signal) => {
     set({ isLoadingUsers: true });
 
     try {
-      const data = await fetchUsers();
+      const data = await fetchUsers(signal);
+      if (signal?.aborted) return;
       set({ users: data.users });
-    } catch (err) {
-      console.error(err);
     } finally {
-      set({ isLoadingUsers: false });
+      if (!signal?.aborted) set({ isLoadingUsers: false });
     }
   },
 
-  getUser: async (userId) => {
-    set({ isLoadingUser: true });
+  getUser: async (userId, signal) => {
+    const requestId = get().userRequestId + 1;
+    set({ userRequestId: requestId, isLoadingUser: true, selectedUser: null });
 
     try {
-      const currentUser = await fetchUser(userId);
+      const currentUser = await fetchUser(userId, signal);
+      if (signal?.aborted || get().userRequestId !== requestId) return;
       set({ selectedUser: currentUser });
-    } catch (err) {
-      console.error(err);
-      set({ selectedUser: null });
     } finally {
-      set({ isLoadingUser: false });
+      if (get().userRequestId === requestId) {
+        set({ isLoadingUser: false });
+      }
     }
   },
 

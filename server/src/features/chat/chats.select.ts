@@ -30,6 +30,7 @@ const MESSAGE_SELECT = {
     select: {
       id: true,
       username: true,
+      avatar: true,
     },
   },
 };

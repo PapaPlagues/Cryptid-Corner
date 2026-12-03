@@ -52,8 +52,6 @@ const useCommentStore = create<CommentState>((set, get) => ({
       if (get().commentsPostId !== postId) return;
 
       set({ comments: data.comments });
-    } catch (err) {
-      console.error(err);
     } finally {
       if (get().commentsPostId === postId) {
         set({ isLoadingComments: false });
@@ -87,8 +85,6 @@ const useCommentStore = create<CommentState>((set, get) => ({
       set((state) => ({
         comments: state.comments.filter((comment) => comment.id !== commentId),
       }));
-    } catch (err) {
-      console.error(err);
     } finally {
       set({ isDeletingComment: false });
     }
@@ -105,8 +101,6 @@ const useCommentStore = create<CommentState>((set, get) => ({
           comment.id === commentId ? updatedComment : comment,
         ),
       }));
-    } catch (err) {
-      console.error(err);
     } finally {
       set({ isLoadingCommentLike: false });
     }
@@ -123,8 +117,6 @@ const useCommentStore = create<CommentState>((set, get) => ({
           comment.id === commentId ? updatedComment : comment,
         ),
       }));
-    } catch (err) {
-      console.error(err);
     } finally {
       set({ isLoadingCommentLike: false });
     }

@@ -19,6 +19,7 @@ const fetchPosts = async (
 
   const data = await request(`api/posts?${params.toString()}`, {
     method: "GET",
+    signal,
   });
   return data;
 };

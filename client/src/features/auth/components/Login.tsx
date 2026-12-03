@@ -7,14 +7,16 @@ import {
 import { Input } from "@/shared/components/ui/input.js";
 import { Button } from "@/shared/components/ui/button.js";
 import { Link, useNavigate } from "react-router";
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { useAuthStore } from "../stores/auth.store";
+import { ToastContext } from "@/shared/providers/ToastContext.js";
 
 const Login = () => {
   const navigate = useNavigate();
   const login = useAuthStore((state) => state.login);
   const loginGuest = useAuthStore((state) => state.loginGuest);
   const isLoggingIn = useAuthStore((state) => state.isLoggingIn);
+  const { toastTemp } = useContext(ToastContext);
 
   const [formData, setFormData] = useState({
     username: "",
@@ -30,7 +32,7 @@ const Login = () => {
     }));
   };
 
-  const handleLogin = async (e: React.ChangeEvent<HTMLFormElement>) => {
+  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       await login({
@@ -38,8 +40,11 @@ const Login = () => {
         password: formData.password,
       });
       navigate("/");
-    } catch (err) {
-      console.error(err);
+    } catch (error) {
+      void toastTemp(
+        error instanceof Error ? error.message : "Unable to log in.",
+        true,
+      );
     }
   };
 
@@ -47,8 +52,11 @@ const Login = () => {
     try {
       await loginGuest();
       navigate("/", { replace: true });
-    } catch (err) {
-      console.error(err);
+    } catch (error) {
+      void toastTemp(
+        error instanceof Error ? error.message : "Unable to log in as guest.",
+        true,
+      );
     }
   };
 
@@ -94,8 +102,8 @@ const Login = () => {
           </FieldGroup>
         </FieldSet>
         <Field>
-          <Button type="submit" className="w-full">
-            Log In
+          <Button type="submit" className="w-full" disabled={isLoggingIn}>
+            {isLoggingIn ? "Logging in..." : "Log In"}
           </Button>
 
           <Button

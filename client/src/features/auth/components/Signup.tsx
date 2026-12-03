@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import {
   Field,
@@ -10,9 +10,12 @@ import {
 import { Input } from "@/shared/components/ui/input.js";
 import { Button } from "@/shared/components/ui/button.js";
 import { signup } from "@/features/auth/api/auth.api.js";
+import { ToastContext } from "@/shared/providers/ToastContext.js";
 
 const Signup = () => {
   const navigate = useNavigate();
+  const { toastTemp } = useContext(ToastContext);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     username: "",
     password: "",
@@ -29,21 +32,27 @@ const Signup = () => {
     }));
   };
 
-  const handleSignup = async (e: React.ChangeEvent<HTMLFormElement>) => {
+  const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match!");
+      void toastTemp("Passwords do not match.", true);
       return;
     }
 
+    setIsSubmitting(true);
     try {
       await signup({
         username: formData.username,
         password: formData.password,
       });
       navigate("/login");
-    } catch (err) {
-      console.error(err);
+    } catch (error) {
+      void toastTemp(
+        error instanceof Error ? error.message : "Unable to create account.",
+        true,
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -116,8 +125,8 @@ const Signup = () => {
         </FieldSet>
 
         <div className="space-y-6">
-          <Button type="submit" className="w-full">
-            Sign Up
+          <Button type="submit" className="w-full" disabled={isSubmitting}>
+            {isSubmitting ? "Signing up..." : "Sign Up"}
           </Button>
           <p className="text-center text-sm text-text-secondary">
             Already have an account?{" "}

@@ -1,6 +1,8 @@
 import { Input } from "@/shared/components/ui/input.js";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { SendHorizontal } from "lucide-react";
+import type { FormEvent } from "react";
+import { ToastContext } from "@/shared/providers/ToastContext.js";
 
 type CommentInputProps = {
   onSubmit: (content: string) => Promise<void>;
@@ -12,14 +14,23 @@ const CommentInput = ({
   isSubmitting = false,
 }: CommentInputProps) => {
   const [content, setContent] = useState("");
+  const { toastTemp } = useContext(ToastContext);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!content.trim() || isSubmitting) return;
+    const commentContent = content.trim();
+    if (!commentContent || isSubmitting) return;
 
-    await onSubmit(content);
-    setContent("");
+    try {
+      await onSubmit(commentContent);
+      setContent("");
+    } catch (error) {
+      void toastTemp(
+        error instanceof Error ? error.message : "Unable to send comment.",
+        true,
+      );
+    }
   };
 
   return (

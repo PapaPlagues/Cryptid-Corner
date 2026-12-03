@@ -1,14 +1,18 @@
 import { useCallback, useContext, useState } from "react";
-import { ToastContext } from "../providers/ToastProvider.jsx";
+import { ToastContext } from "../providers/ToastContext.js";
 import { useTokenErrorHandler } from "./useTokenErrorHandler.js";
 
 const useApiHandler = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useContext(ToastContext);
+  const { toastTemp } = useContext(ToastContext);
   const { handleTokenErrors } = useTokenErrorHandler();
 
   const handleApiCall = useCallback(
-    async (errorMessage, requestFunction, ...args) => {
+    async <TArgs extends unknown[], TResult>(
+      errorMessage: string,
+      requestFunction: (...args: TArgs) => Promise<TResult>,
+      ...args: TArgs
+    ): Promise<TResult | undefined> => {
       try {
         setIsLoading(true);
         const data = await requestFunction(...args);
@@ -23,14 +27,14 @@ const useApiHandler = () => {
           return;
         }
 
-        handleTokenErrors(error);
-        toast(errorMessage);
+        const isTokenError = handleTokenErrors(error);
+        if (!isTokenError) void toastTemp(errorMessage, true);
         throw error;
       } finally {
         setIsLoading(false);
       }
     },
-    [handleTokenErrors, toast],
+    [handleTokenErrors, toastTemp],
   );
 
   return { handleApiCall, isLoading };

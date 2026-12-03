@@ -54,7 +54,7 @@ const SettingsView = ({
         {/* Bio */}
         <EditBioSection
           bio={user.bio}
-          isLoadingUser={false}
+          isLoadingUser={isLoadingUser}
           editBio={editBio}
           isEditingBio={isEditingBio}
         />

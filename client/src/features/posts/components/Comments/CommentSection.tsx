@@ -13,6 +13,7 @@ const CommentSection = ({ postId }: { postId: string }) => {
   const {
     comments,
     isLoadingComments,
+    isCreatingComment,
     createComment,
     deleteComment,
     toggleLike,
@@ -35,7 +36,10 @@ const CommentSection = ({ postId }: { postId: string }) => {
         />
       </div>
 
-      <CommentInput onSubmit={handleCreateComment} />
+      <CommentInput
+        onSubmit={handleCreateComment}
+        isSubmitting={isCreatingComment}
+      />
     </section>
   );
 };

@@ -1,5 +1,5 @@
 import type { User } from "@/shared/types/user.types.js";
-import { Button } from "@/shared/components/ui/button.js";
+import { buttonVariants } from "@/shared/components/ui/button.js";
 import {
   Avatar,
   AvatarFallback,
@@ -38,17 +38,20 @@ const UsersList = ({ users }: UsersListProps) => {
               {/* Stats */}
               <div className="mt-1 flex flex-wrap gap-2 text-xs text-text-secondary">
                 <span className="rounded-full bg-background/70 px-2.5 py-1">
-                  0 Posts
+                  {user.postCount} Posts
                 </span>
                 <span className="rounded-full bg-background/70 px-2.5 py-1">
-                  0 Followers
+                  {user.followersCount} Followers
                 </span>
               </div>
 
               {/* Profile button */}
-              <Button asChild size="sm" className="mt-2">
-                <Link to={`/users/${user.id}`}>View profile</Link>
-              </Button>
+              <Link
+                to={`/users/${user.id}`}
+                className={buttonVariants({ size: "sm", className: "mt-2" })}
+              >
+                View profile
+              </Link>
             </div>
           </Card>
         </li>
