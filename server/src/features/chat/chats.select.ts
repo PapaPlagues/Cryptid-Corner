@@ -25,6 +25,7 @@ const MESSAGE_SELECT = {
   id: true,
   content: true,
   sendTime: true,
+  chatId: true,
   sender: {
     select: {
       id: true,
@@ -37,8 +38,8 @@ const CHAT_MESSAGES_SELECT = {
   type: true,
   messages: {
     select: MESSAGE_SELECT,
-    oderBy: {
-      sendTime: "asc",
+    orderBy: {
+      sendTime: "asc" as const,
     },
   },
   users: {

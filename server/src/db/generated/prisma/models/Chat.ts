@@ -157,8 +157,8 @@ export type ChatGroupByOutputType = {
   id: string
   signature: string | null
   type: $Enums.CHAT_TYPE
-  name: string
-  avatar: string
+  name: string | null
+  avatar: string | null
   latestMessageId: string | null
   _count: ChatCountAggregateOutputType | null
   _min: ChatMinAggregateOutputType | null
@@ -187,8 +187,8 @@ export type ChatWhereInput = {
   id?: Prisma.StringFilter<"Chat"> | string
   signature?: Prisma.StringNullableFilter<"Chat"> | string | null
   type?: Prisma.EnumCHAT_TYPEFilter<"Chat"> | $Enums.CHAT_TYPE
-  name?: Prisma.StringFilter<"Chat"> | string
-  avatar?: Prisma.StringFilter<"Chat"> | string
+  name?: Prisma.StringNullableFilter<"Chat"> | string | null
+  avatar?: Prisma.StringNullableFilter<"Chat"> | string | null
   latestMessageId?: Prisma.StringNullableFilter<"Chat"> | string | null
   latestMessage?: Prisma.XOR<Prisma.MessageNullableScalarRelationFilter, Prisma.MessageWhereInput> | null
   users?: Prisma.UserListRelationFilter
@@ -199,8 +199,8 @@ export type ChatOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   signature?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
-  name?: Prisma.SortOrder
-  avatar?: Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatar?: Prisma.SortOrderInput | Prisma.SortOrder
   latestMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
   latestMessage?: Prisma.MessageOrderByWithRelationInput
   users?: Prisma.UserOrderByRelationAggregateInput
@@ -215,8 +215,8 @@ export type ChatWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ChatWhereInput[]
   NOT?: Prisma.ChatWhereInput | Prisma.ChatWhereInput[]
   type?: Prisma.EnumCHAT_TYPEFilter<"Chat"> | $Enums.CHAT_TYPE
-  name?: Prisma.StringFilter<"Chat"> | string
-  avatar?: Prisma.StringFilter<"Chat"> | string
+  name?: Prisma.StringNullableFilter<"Chat"> | string | null
+  avatar?: Prisma.StringNullableFilter<"Chat"> | string | null
   latestMessage?: Prisma.XOR<Prisma.MessageNullableScalarRelationFilter, Prisma.MessageWhereInput> | null
   users?: Prisma.UserListRelationFilter
   messages?: Prisma.MessageListRelationFilter
@@ -226,8 +226,8 @@ export type ChatOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   signature?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
-  name?: Prisma.SortOrder
-  avatar?: Prisma.SortOrder
+  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatar?: Prisma.SortOrderInput | Prisma.SortOrder
   latestMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ChatCountOrderByAggregateInput
   _max?: Prisma.ChatMaxOrderByAggregateInput
@@ -241,8 +241,8 @@ export type ChatScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Chat"> | string
   signature?: Prisma.StringNullableWithAggregatesFilter<"Chat"> | string | null
   type?: Prisma.EnumCHAT_TYPEWithAggregatesFilter<"Chat"> | $Enums.CHAT_TYPE
-  name?: Prisma.StringWithAggregatesFilter<"Chat"> | string
-  avatar?: Prisma.StringWithAggregatesFilter<"Chat"> | string
+  name?: Prisma.StringNullableWithAggregatesFilter<"Chat"> | string | null
+  avatar?: Prisma.StringNullableWithAggregatesFilter<"Chat"> | string | null
   latestMessageId?: Prisma.StringNullableWithAggregatesFilter<"Chat"> | string | null
 }
 
@@ -250,8 +250,8 @@ export type ChatCreateInput = {
   id?: string
   signature?: string | null
   type: $Enums.CHAT_TYPE
-  name: string
-  avatar: string
+  name?: string | null
+  avatar?: string | null
   latestMessage?: Prisma.MessageCreateNestedOneWithoutLatestMessageInput
   users?: Prisma.UserCreateNestedManyWithoutChatsInput
   messages?: Prisma.MessageCreateNestedManyWithoutChatInput
@@ -261,8 +261,8 @@ export type ChatUncheckedCreateInput = {
   id?: string
   signature?: string | null
   type: $Enums.CHAT_TYPE
-  name: string
-  avatar: string
+  name?: string | null
+  avatar?: string | null
   latestMessageId?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutChatsInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutChatInput
@@ -272,8 +272,8 @@ export type ChatUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumCHAT_TYPEFieldUpdateOperationsInput | $Enums.CHAT_TYPE
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latestMessage?: Prisma.MessageUpdateOneWithoutLatestMessageNestedInput
   users?: Prisma.UserUpdateManyWithoutChatsNestedInput
   messages?: Prisma.MessageUpdateManyWithoutChatNestedInput
@@ -283,8 +283,8 @@ export type ChatUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumCHAT_TYPEFieldUpdateOperationsInput | $Enums.CHAT_TYPE
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latestMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutChatsNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutChatNestedInput
@@ -294,8 +294,8 @@ export type ChatCreateManyInput = {
   id?: string
   signature?: string | null
   type: $Enums.CHAT_TYPE
-  name: string
-  avatar: string
+  name?: string | null
+  avatar?: string | null
   latestMessageId?: string | null
 }
 
@@ -303,16 +303,16 @@ export type ChatUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumCHAT_TYPEFieldUpdateOperationsInput | $Enums.CHAT_TYPE
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ChatUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumCHAT_TYPEFieldUpdateOperationsInput | $Enums.CHAT_TYPE
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latestMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -455,8 +455,8 @@ export type ChatCreateWithoutUsersInput = {
   id?: string
   signature?: string | null
   type: $Enums.CHAT_TYPE
-  name: string
-  avatar: string
+  name?: string | null
+  avatar?: string | null
   latestMessage?: Prisma.MessageCreateNestedOneWithoutLatestMessageInput
   messages?: Prisma.MessageCreateNestedManyWithoutChatInput
 }
@@ -465,8 +465,8 @@ export type ChatUncheckedCreateWithoutUsersInput = {
   id?: string
   signature?: string | null
   type: $Enums.CHAT_TYPE
-  name: string
-  avatar: string
+  name?: string | null
+  avatar?: string | null
   latestMessageId?: string | null
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutChatInput
 }
@@ -499,8 +499,8 @@ export type ChatScalarWhereInput = {
   id?: Prisma.StringFilter<"Chat"> | string
   signature?: Prisma.StringNullableFilter<"Chat"> | string | null
   type?: Prisma.EnumCHAT_TYPEFilter<"Chat"> | $Enums.CHAT_TYPE
-  name?: Prisma.StringFilter<"Chat"> | string
-  avatar?: Prisma.StringFilter<"Chat"> | string
+  name?: Prisma.StringNullableFilter<"Chat"> | string | null
+  avatar?: Prisma.StringNullableFilter<"Chat"> | string | null
   latestMessageId?: Prisma.StringNullableFilter<"Chat"> | string | null
 }
 
@@ -508,8 +508,8 @@ export type ChatCreateWithoutMessagesInput = {
   id?: string
   signature?: string | null
   type: $Enums.CHAT_TYPE
-  name: string
-  avatar: string
+  name?: string | null
+  avatar?: string | null
   latestMessage?: Prisma.MessageCreateNestedOneWithoutLatestMessageInput
   users?: Prisma.UserCreateNestedManyWithoutChatsInput
 }
@@ -518,8 +518,8 @@ export type ChatUncheckedCreateWithoutMessagesInput = {
   id?: string
   signature?: string | null
   type: $Enums.CHAT_TYPE
-  name: string
-  avatar: string
+  name?: string | null
+  avatar?: string | null
   latestMessageId?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutChatsInput
 }
@@ -533,8 +533,8 @@ export type ChatCreateWithoutLatestMessageInput = {
   id?: string
   signature?: string | null
   type: $Enums.CHAT_TYPE
-  name: string
-  avatar: string
+  name?: string | null
+  avatar?: string | null
   users?: Prisma.UserCreateNestedManyWithoutChatsInput
   messages?: Prisma.MessageCreateNestedManyWithoutChatInput
 }
@@ -543,8 +543,8 @@ export type ChatUncheckedCreateWithoutLatestMessageInput = {
   id?: string
   signature?: string | null
   type: $Enums.CHAT_TYPE
-  name: string
-  avatar: string
+  name?: string | null
+  avatar?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutChatsInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutChatInput
 }
@@ -569,8 +569,8 @@ export type ChatUpdateWithoutMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumCHAT_TYPEFieldUpdateOperationsInput | $Enums.CHAT_TYPE
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latestMessage?: Prisma.MessageUpdateOneWithoutLatestMessageNestedInput
   users?: Prisma.UserUpdateManyWithoutChatsNestedInput
 }
@@ -579,8 +579,8 @@ export type ChatUncheckedUpdateWithoutMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumCHAT_TYPEFieldUpdateOperationsInput | $Enums.CHAT_TYPE
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latestMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutChatsNestedInput
 }
@@ -600,8 +600,8 @@ export type ChatUpdateWithoutLatestMessageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumCHAT_TYPEFieldUpdateOperationsInput | $Enums.CHAT_TYPE
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUpdateManyWithoutChatsNestedInput
   messages?: Prisma.MessageUpdateManyWithoutChatNestedInput
 }
@@ -610,8 +610,8 @@ export type ChatUncheckedUpdateWithoutLatestMessageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumCHAT_TYPEFieldUpdateOperationsInput | $Enums.CHAT_TYPE
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutChatsNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutChatNestedInput
 }
@@ -620,8 +620,8 @@ export type ChatUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumCHAT_TYPEFieldUpdateOperationsInput | $Enums.CHAT_TYPE
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latestMessage?: Prisma.MessageUpdateOneWithoutLatestMessageNestedInput
   messages?: Prisma.MessageUpdateManyWithoutChatNestedInput
 }
@@ -630,8 +630,8 @@ export type ChatUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumCHAT_TYPEFieldUpdateOperationsInput | $Enums.CHAT_TYPE
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latestMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   messages?: Prisma.MessageUncheckedUpdateManyWithoutChatNestedInput
 }
@@ -640,8 +640,8 @@ export type ChatUncheckedUpdateManyWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumCHAT_TYPEFieldUpdateOperationsInput | $Enums.CHAT_TYPE
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latestMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -752,8 +752,8 @@ export type $ChatPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: string
     signature: string | null
     type: $Enums.CHAT_TYPE
-    name: string
-    avatar: string
+    name: string | null
+    avatar: string | null
     latestMessageId: string | null
   }, ExtArgs["result"]["chat"]>
   composites: {}

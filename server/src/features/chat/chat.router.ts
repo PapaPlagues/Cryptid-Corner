@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { authenticateToken } from "#shared/middleware/handleVerifyToken.js";
+import { authenticateToken } from "#shared/middleware/authenticateToken.js";
 import {
   chatValidations,
   chatIdValidations,

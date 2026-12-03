@@ -1,13 +1,25 @@
 import { CreateChatModalView } from "@/features/chat/components/CreateChatModal/CreateChatModalView.js";
-import { data, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { useUsers } from "@/features/users/hooks/useUsers.js";
-const CreateChatModalContainer = ({ open = false, closeModal }) => {
+import { useChatActions } from "@/features/chat/hooks/useChatActions.js";
+
+type CreateChatModalContainerProps = {
+  open?: boolean;
+  closeModal: () => void;
+};
+
+const CreateChatModalContainer = ({
+  open = false,
+  closeModal,
+}: CreateChatModalContainerProps) => {
   const navigate = useNavigate();
   const { users, isLoading: isLoadingUsers } = useUsers();
+  const { createChat, isLoading: isCreatingChat } = useChatActions();
 
-  const handleCreateChat = async () => {
+  const handleCreateChat = async (name: string, userIds: string[]) => {
+    const chat = await createChat(name.trim() || null, userIds);
     closeModal();
-    navigate(`/chat/`);
+    navigate(`/chat/${chat.id}`);
   };
 
   return (
@@ -16,6 +28,7 @@ const CreateChatModalContainer = ({ open = false, closeModal }) => {
       closeModal={closeModal}
       users={users}
       isLoadingUsers={isLoadingUsers}
+      isCreatingChat={isCreatingChat}
       onCreateChat={handleCreateChat}
     />
   );

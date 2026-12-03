@@ -1,7 +1,7 @@
 import { Router } from "express";
 import * as postController from "#features/posts/post.controller.js";
 import * as commentController from "#features/posts/comment.controller.js";
-import { authenticateToken } from "#shared/middleware/handleVerifyToken.js";
+import { authenticateToken } from "#shared/middleware/authenticateToken.js";
 
 const postRouter = Router();
 
@@ -25,6 +25,10 @@ postRouter.get(
   commentController.getComments,
 );
 
-postRouter.post("/:postId/comments", authenticateToken, commentController.createComment);
+postRouter.post(
+  "/:postId/comments",
+  authenticateToken,
+  commentController.createComment,
+);
 
 export { postRouter };

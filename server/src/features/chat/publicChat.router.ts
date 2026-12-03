@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { authenticateToken } from "#shared/middleware/handleVerifyToken.js";
+import { authenticateToken } from "#shared/middleware/authenticateToken.js";
 import * as publicChatController from "#features/chat/publicChat.controller.js";
 
 const publicChatRouter = Router();

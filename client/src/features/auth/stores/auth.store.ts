@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { User } from "@/shared/types/user.types.js";
+import { ApiError } from "@/shared/errors/ApiError.js";
 import { fetchCurrent } from "@/features/users/api/user.api.js";
 import {
   login as requestLogin,
@@ -24,7 +25,7 @@ type AuthState = {
   logout: () => Promise<void>;
 };
 
-const useAuthStore = create<AuthState>((set) => ({
+const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
   isLoading: true,
   isLoggingIn: false,
@@ -55,13 +56,15 @@ const useAuthStore = create<AuthState>((set) => ({
     try {
       const current = await fetchCurrent(signal);
 
-      if (!signal.aborted) {
+      if (!signal.aborted && !get().user) {
         set({ user: current });
       }
     } catch (err) {
-      if (!signal.aborted) {
+      if (!signal.aborted && !get().user) {
         set({ user: null });
-        console.error(err);
+        if (!(err instanceof ApiError && err.status === 401)) {
+          console.error(err);
+        }
       }
     } finally {
       if (!signal.aborted) {

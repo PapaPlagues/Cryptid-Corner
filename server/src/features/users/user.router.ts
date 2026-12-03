@@ -1,7 +1,7 @@
 import { Router } from "express";
 import * as userController from "#features/users/user.controller.js";
 import * as postController from "#features/posts/post.controller.js";
-import { authenticateToken } from "#shared/middleware/handleVerifyToken.js";
+import { authenticateToken } from "#shared/middleware/authenticateToken.js";
 
 const userRouter = Router();
 

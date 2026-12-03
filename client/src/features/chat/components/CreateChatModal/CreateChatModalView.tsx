@@ -1,19 +1,28 @@
 import { Modal } from "@/shared/components/Modal.js";
 import { useState } from "react";
-import { profanityMatcher } from "@/shared/services/textCensor.js";
+import type { User } from "@/shared/types/user.types.js";
+
+type CreateChatModalViewProps = {
+  open: boolean;
+  closeModal: () => void;
+  users: User[];
+  isLoadingUsers: boolean;
+  isCreatingChat: boolean;
+  onCreateChat: (name: string, userIds: string[]) => Promise<void>;
+};
 
 const CreateChatModalView = ({
   open,
   closeModal,
-  users = [],
+  users,
   isLoadingUsers,
+  isCreatingChat,
   onCreateChat,
-}) => {
+}: CreateChatModalViewProps) => {
   const [search, setSearch] = useState("");
   const [name, setName] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
   const [error, setError] = useState("");
-  const [profanityError, setProfanityError] = useState(false);
 
   const filteredUsers = users.filter((user) =>
     user.username.toLowerCase().includes(search.toLowerCase()),
@@ -28,13 +37,18 @@ const CreateChatModalView = ({
     setError("");
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (selected.length === 0) {
       setError("Pick at least one person.");
       return;
     }
-    onCreateChat(name, selected);
+
+    try {
+      await onCreateChat(name, selected);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to start chat.");
+    }
   };
 
   return (
@@ -88,9 +102,10 @@ const CreateChatModalView = ({
           </button>
           <button
             type="submit"
+            disabled={isCreatingChat}
             className="btn-glow h-12 flex-1 rounded-xl disabled:opacity-60"
           >
-            Start chat
+            {isCreatingChat ? "Starting..." : "Start chat"}
           </button>
         </div>
       </form>

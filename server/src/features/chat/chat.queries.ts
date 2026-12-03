@@ -26,6 +26,7 @@ const getChats = async (userId) => {
       },
       select: CHATS_SELECT,
     });
+    return data;
   } catch (err) {
     throw new DatabaseError("Unable to retrieve chats");
   }
@@ -40,7 +41,7 @@ const createChat = async (name, userIdArray) => {
     const type = userIdArray.length > 2 ? CHAT_TYPE.GROUP : CHAT_TYPE.PRIVATE;
     const avatar =
       userIdArray.length > 2
-        ? process.env.SUPABASE_DEFAULT_GROUP_CHAT_AVATAR
+        ? (process.env.SUPABASE_DEFAULT_GROUP_CHAT_AVATAR ?? null)
         : null;
 
     const chat = await prisma.chat.create({

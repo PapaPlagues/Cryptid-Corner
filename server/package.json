@@ -21,6 +21,7 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
+    "@socket.io/admin-ui": "^0.5.1",
     "@supabase/supabase-js": "^2.119.0",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
@@ -31,7 +32,8 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
     "obscenity": "^0.4.6",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "socket.io": "^4.8.4"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",

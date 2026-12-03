@@ -5,13 +5,23 @@ import { ChatsList } from "@/features/chat/components/ChatsList.js";
 import { SquarePen } from "lucide-react";
 import { CreateChatModal } from "@/features/chat/components/CreateChatModal/";
 import { useState } from "react";
+import type { Chat } from "@/shared/types/chat.types.js";
+
+type ChatsViewProps = {
+  chats: Chat[];
+  publicChats: Chat[];
+  isLoadingChats: boolean;
+  isLoadingPublicChats: boolean;
+  refetchChats: () => void;
+  refetchPublicChats: () => void;
+};
 
 const SectionHeading = ({
   children,
-  action,
+  action = null,
 }: {
   children: React.ReactNode;
-  action: React.ReactNode;
+  action?: React.ReactNode;
 }) => (
   <div className="flex items-center justify-between px-2 pb-2.5">
     <h3 className="font-display text-sm tracking-widest text-muted-foreground">
@@ -21,7 +31,14 @@ const SectionHeading = ({
   </div>
 );
 
-const ChatsView = () => {
+const ChatsView = ({
+  chats,
+  publicChats,
+  isLoadingChats,
+  isLoadingPublicChats,
+  refetchChats,
+  refetchPublicChats,
+}: ChatsViewProps) => {
   const [isCreateChatModalOpen, setIsCreateChatModalOpen] = useState(false);
   const openCreateChatModal = () => setIsCreateChatModalOpen(true);
   const closeCreateChatModal = () => setIsCreateChatModalOpen(false);
@@ -52,16 +69,32 @@ const ChatsView = () => {
 
           {/* Public */}
           <section className="mb-3.5">
-            <SectionHeading>Public</SectionHeading>
-            <ChatsList />
+            <SectionHeading
+              action={
+                <RefreshButton
+                  onClick={refetchPublicChats}
+                  isDisabled={isLoadingPublicChats}
+                />
+              }
+            >
+              Public
+            </SectionHeading>
+            <ChatsList chats={publicChats} isLoading={isLoadingPublicChats} />
           </section>
 
           {/* Conversations */}
           <section>
-            <SectionHeading action={<RefreshButton />}>
+            <SectionHeading
+              action={
+                <RefreshButton
+                  onClick={refetchChats}
+                  isDisabled={isLoadingChats}
+                />
+              }
+            >
               Conversations
             </SectionHeading>
-            <ChatsList />
+            <ChatsList chats={chats} isLoading={isLoadingChats} />
           </section>
         </div>
       </SimpleBar>

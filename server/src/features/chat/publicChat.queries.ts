@@ -28,7 +28,7 @@ const createPublicChat = async (name) => {
       data: {
         name,
         type: CHAT_TYPE.PUBLIC,
-        avatar: process.env.SUPABASE_DEFAULT_GROUP_CHAT_AVATAR,
+        avatar: process.env.SUPABASE_DEFAULT_GROUP_CHAT_AVATAR ?? null,
       },
       select: CHATS_SELECT,
     });
