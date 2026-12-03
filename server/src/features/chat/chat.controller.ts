@@ -8,6 +8,10 @@ import { AuthorizationError } from "#shared/errors/AuthorizationError.js";
 import * as chatQueries from "#features/chat/chat.queries.js";
 import type { Request, Response, NextFunction } from "express";
 import { DatabaseError } from "#shared/errors/DatabaseError.js";
+import {
+  deleteMessageMedia,
+  getSignedMessageMediaUrl,
+} from "#shared/adapters/supabase.client.js";
 
 type CreateChatBody = {
   userIds: string[];
@@ -112,7 +116,13 @@ const getChatMessages = async (
       throw new AuthorizationError("Unable to retrieve chat messages");
     }
 
-    res.json(chat);
+    const messages = await Promise.all(
+      chat.messages.map(async (message) => ({
+        ...message,
+        media: await getSignedMessageMediaUrl(message.media),
+      })),
+    );
+    res.json({ ...chat, messages });
   } catch (err) {
     next(err);
   }
@@ -207,6 +217,17 @@ const deleteChat = async (
     }
 
     const deletedChat = await chatQueries.deleteChat(chatId);
+
+    const mediaPaths = chat.messages
+      .map((message) => message.media)
+      .filter((path): path is string => path !== null);
+    for (const mediaPath of mediaPaths) {
+      try {
+        await deleteMessageMedia(mediaPath);
+      } catch (mediaError) {
+        console.error("Unable to clean up deleted chat image", mediaError);
+      }
+    }
 
     res.json(deletedChat);
   } catch (err) {

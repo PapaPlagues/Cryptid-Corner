@@ -66,7 +66,7 @@ const PostFeedView = ({
               onClick={() => handleFeedChange("following")}
               disabled={isLoadingInit}
             >
-              For You
+              Following
             </button>
             <button
               className={`rounded-lg py-2.5 text-sm font-semibold transition-colors ${

@@ -78,6 +78,7 @@ export const UserScalarFieldEnum = {
   id: 'id',
   username: 'username',
   password: 'password',
+  isGuest: 'isGuest',
   bio: 'bio',
   avatar: 'avatar'
 } as const
@@ -123,6 +124,7 @@ export type ChatScalarFieldEnum = (typeof ChatScalarFieldEnum)[keyof typeof Chat
 export const MessageScalarFieldEnum = {
   id: 'id',
   content: 'content',
+  media: 'media',
   sendTime: 'sendTime',
   senderId: 'senderId',
   chatId: 'chatId'

@@ -13,7 +13,7 @@ const CreateChatModalContainer = ({
   closeModal,
 }: CreateChatModalContainerProps) => {
   const navigate = useNavigate();
-  const { users, isLoading: isLoadingUsers } = useUsers();
+  const { users, isLoading: isLoadingUsers } = useUsers(open);
   const { createChat, isLoading: isCreatingChat } = useChatActions();
 
   const handleCreateChat = async (name: string, userIds: string[]) => {

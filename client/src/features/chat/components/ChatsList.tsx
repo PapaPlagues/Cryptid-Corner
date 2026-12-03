@@ -4,17 +4,28 @@ import type { Chat } from "@/shared/types/chat.types.js";
 type ChatsListProps = {
   chats: Chat[];
   isLoading: boolean;
+  emptyMessage?: string;
 };
 
-const ChatsList = ({ chats, isLoading }: ChatsListProps) => {
+const ChatsList = ({
+  chats,
+  isLoading,
+  emptyMessage = "No chats yet.",
+}: ChatsListProps) => {
   const { pathname } = useLocation();
 
   if (isLoading) {
-    return <p className="px-3 py-4 text-sm text-muted-foreground">Loading chats...</p>;
+    return (
+      <p className="px-3 py-4 text-sm text-muted-foreground">
+        Loading chats...
+      </p>
+    );
   }
 
   if (chats.length === 0) {
-    return <p className="px-3 py-4 text-sm text-muted-foreground">No chats yet.</p>;
+    return (
+      <p className="px-3 py-4 text-sm text-muted-foreground">{emptyMessage}</p>
+    );
   }
 
   return (

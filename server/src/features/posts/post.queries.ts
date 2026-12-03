@@ -85,6 +85,26 @@ const createPost = async (
   }
 };
 
+const updatePostMedia = async (
+  requesterId: string,
+  postId: string,
+  media: string,
+) => {
+  try {
+    return await prisma.post.update({
+      where: {
+        id: postId,
+        authorId: requesterId,
+      },
+      data: { media },
+      select: postSelect(requesterId),
+    });
+  } catch (err) {
+    console.error(err);
+    throw new DatabaseError("Unable to save post media");
+  }
+};
+
 const likePost = async (requesterId: string, postId: string) => {
   try {
     const data = await prisma.post.update({
@@ -143,4 +163,12 @@ const deletePost = async (requesterId: string, postId: string) => {
     throw new DatabaseError("Unable to delete post");
   }
 };
-export { getPostById, getPosts, createPost, likePost, unlikePost, deletePost };
+export {
+  getPostById,
+  getPosts,
+  createPost,
+  updatePostMedia,
+  likePost,
+  unlikePost,
+  deletePost,
+};

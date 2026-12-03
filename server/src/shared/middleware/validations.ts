@@ -1,7 +1,6 @@
 import type { Request } from "express";
 import { validationResult, check } from "express-validator";
 import { ValidationError } from "#shared/errors/ValidationErrors.js";
-import { allowedMimeTypes } from "#shared/middleware/multer.js";
 import { profanityMatcher } from "#shared/services/textCensor.js";
 
 // Error messages
@@ -10,17 +9,10 @@ const CHAT_NAME_LENGTH_ERROR = "must be a maximum of 32 characters";
 const ARRAY_ERROR = "must be an array of user ids.";
 const UUID_ERROR = "must be a user id.";
 const USER_ID_LENGTH_ERROR = "must be between 1 and 4 ids long";
-const URL_ERROR = "must a valid URL";
 const LIMIT_QUERY_ERROR = "must be an integer between 1 and 50";
 const PROFANITY_ERROR = "must not contain profanity";
 const lengthError = (min: number, max: number): string =>
   `must be between ${min} and ${max} characters`;
-const extensionError = () => {
-  const allowedExtensions = allowedMimeTypes
-    .map((mimeType) => mimeType.split("/")[1])
-    .join(", ");
-  return `must use one of these extensions: ${allowedExtensions}`;
-};
 
 /* Custom validators */
 const profanityValidation = (value: unknown): boolean =>
@@ -29,19 +21,48 @@ const profanityValidation = (value: unknown): boolean =>
 /* Validations */
 const userValidation = [
   check("username")
+    .isString()
+    .withMessage("Username must be a string.")
+    .bail()
     .trim()
     .notEmpty()
     .withMessage(`Username ${EMPTY_ERROR}`)
     .isLength({ min: 6, max: 12 })
     .withMessage(`Username ${lengthError(6, 12)}`)
+    .custom((value) => {
+      const guestUsername = process.env.GUEST_USERNAME;
+      return (
+        !guestUsername ||
+        value.toLowerCase() !== guestUsername.toLowerCase()
+      );
+    })
+    .withMessage("Username is reserved for guest access.")
     .custom((value) => profanityValidation(value))
     .withMessage(`Username ${PROFANITY_ERROR}`),
   check("password")
+    .isString()
+    .withMessage("Password must be a string.")
+    .bail()
     .trim()
     .notEmpty()
     .withMessage(`Password ${EMPTY_ERROR}`)
     .isLength({ min: 6, max: 24 })
     .withMessage(`Password ${lengthError(6, 24)}`),
+];
+
+const loginValidations = [
+  check("username")
+    .isString()
+    .withMessage("Username must be a string.")
+    .bail()
+    .isLength({ min: 1, max: 36 })
+    .withMessage("Username must be between 1 and 36 characters."),
+  check("password")
+    .isString()
+    .withMessage("Password must be a string.")
+    .bail()
+    .isLength({ min: 1, max: 36 })
+    .withMessage("Password must be between 1 and 36 characters."),
 ];
 
 const userIdValidations = [
@@ -56,6 +77,7 @@ const chatValidations = [
   check("userIds")
     .isArray()
     .withMessage(`userIds ${ARRAY_ERROR}`)
+    .bail()
     .custom((value) => (value.length < 1 || value.length > 4 ? false : true))
     .withMessage(`userIds ${USER_ID_LENGTH_ERROR}`),
   check("userIds.*")
@@ -69,7 +91,10 @@ const chatIdValidations = [
 
 const chatNameValidations = [
   check("name")
-    .optional()
+    .optional({ nullable: true })
+    .isString()
+    .withMessage("Chat name must be a string.")
+    .bail()
     .trim()
     .isLength({ min: 0, max: 32 })
     .withMessage(`Chat name ${CHAT_NAME_LENGTH_ERROR}`)
@@ -79,47 +104,26 @@ const chatNameValidations = [
 
 const bioValidations = [
   check("bio")
+    .isString()
+    .withMessage("Bio must be a string.")
+    .bail()
     .trim()
     .notEmpty()
     .withMessage(`Username ${EMPTY_ERROR}`)
-    .isString()
     .isLength({ min: 1, max: 350 })
     .withMessage(`Bio ${lengthError(1, 350)}`),
 ];
 
 const postValidations = [
-  check("title")
-    .trim()
-    .notEmpty()
-    .withMessage(`title ${EMPTY_ERROR}`)
-    .isLength({ min: 1, max: 75 })
-    .withMessage(`title ${lengthError(1, 75)}`),
   check("content")
+    .isString()
+    .withMessage("content must be a string.")
+    .bail()
     .trim()
     .notEmpty()
     .withMessage(`content ${EMPTY_ERROR}`)
-    .isLength({ min: 1, max: 350 })
-    .withMessage(`content ${lengthError(1, 350)}`),
-  check("media")
-    .trim()
-    .optional()
-    .notEmpty()
-    .withMessage(`content ${EMPTY_ERROR}`)
-    .isURL()
-    .withMessage(`media source URL ${URL_ERROR}`)
-    .custom((value) => {
-      // media link must end in extension or be from giphy.com
-      // compile array of allowed file types
-      const extensions = allowedMimeTypes.map((type) => type.split("/")[1]);
-      const verifyValueHasAllowedExtension = extensions.reduce(
-        (hasAllowedExtension, extension) => {
-          return hasAllowedExtension || value.endsWith(extension);
-        },
-        false,
-      );
-      return verifyValueHasAllowedExtension || value.includes("giphy.com");
-    })
-    .withMessage(`media source URL ${extensionError()}`),
+    .isLength({ min: 1, max: 100 })
+    .withMessage(`content ${lengthError(1, 100)}`),
 ];
 
 const postQueryValidationsOptional = [
@@ -137,6 +141,9 @@ const postIdValidations = [
 
 const commentValidations = [
   check("content")
+    .isString()
+    .withMessage("content must be a string.")
+    .bail()
     .trim()
     .notEmpty()
     .withMessage(`content ${EMPTY_ERROR}`)
@@ -157,6 +164,7 @@ const validateInput = (req: Request) => {
 
 export {
   userValidation,
+  loginValidations,
   userIdValidations,
   userIdValidationsOptional,
   chatValidations,

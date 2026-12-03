@@ -2,6 +2,7 @@ import { request } from "@/shared/services/request.js";
 
 export type CreatePostData = {
   content: string;
+  media?: File;
 };
 
 const fetchPosts = async (
@@ -41,10 +42,13 @@ const fetchPostsFeed = async (
 };
 
 const createPost = async (postData: CreatePostData) => {
+  const formData = new FormData();
+  formData.append("content", postData.content);
+  if (postData.media) formData.append("media", postData.media);
+
   const data = await request(`api/posts`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(postData),
+    body: formData,
   });
   return data;
 };

@@ -57,6 +57,7 @@ const CreateChatModalView = ({
         <input
           className="field"
           placeholder="Search users"
+          aria-label="Search users"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -66,10 +67,16 @@ const CreateChatModalView = ({
           {isLoadingUsers && (
             <p className="text-muted-foreground">Loading...</p>
           )}
+          {!isLoadingUsers && filteredUsers.length === 0 && (
+            <p className="px-2 py-3 text-sm text-muted-foreground">
+              No users found.
+            </p>
+          )}
           {filteredUsers.map((user) => (
             <button
               type="button"
               key={user.id}
+              aria-pressed={selected.includes(user.id)}
               onClick={() => toggleUser(user.id)}
               className={`rounded-lg border p-3 text-left ${
                 selected.includes(user.id)
@@ -87,6 +94,7 @@ const CreateChatModalView = ({
         <input
           className="field"
           placeholder="Chat name (optional)"
+          aria-label="Conversation name"
           maxLength={32}
           value={name}
           onChange={(e) => setName(e.target.value)}

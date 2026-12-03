@@ -27,6 +27,7 @@ export type AggregateMessage = {
 export type MessageMinAggregateOutputType = {
   id: string | null
   content: string | null
+  media: string | null
   sendTime: Date | null
   senderId: string | null
   chatId: string | null
@@ -35,6 +36,7 @@ export type MessageMinAggregateOutputType = {
 export type MessageMaxAggregateOutputType = {
   id: string | null
   content: string | null
+  media: string | null
   sendTime: Date | null
   senderId: string | null
   chatId: string | null
@@ -43,6 +45,7 @@ export type MessageMaxAggregateOutputType = {
 export type MessageCountAggregateOutputType = {
   id: number
   content: number
+  media: number
   sendTime: number
   senderId: number
   chatId: number
@@ -53,6 +56,7 @@ export type MessageCountAggregateOutputType = {
 export type MessageMinAggregateInputType = {
   id?: true
   content?: true
+  media?: true
   sendTime?: true
   senderId?: true
   chatId?: true
@@ -61,6 +65,7 @@ export type MessageMinAggregateInputType = {
 export type MessageMaxAggregateInputType = {
   id?: true
   content?: true
+  media?: true
   sendTime?: true
   senderId?: true
   chatId?: true
@@ -69,6 +74,7 @@ export type MessageMaxAggregateInputType = {
 export type MessageCountAggregateInputType = {
   id?: true
   content?: true
+  media?: true
   sendTime?: true
   senderId?: true
   chatId?: true
@@ -150,6 +156,7 @@ export type MessageGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type MessageGroupByOutputType = {
   id: string
   content: string
+  media: string | null
   sendTime: Date
   senderId: string
   chatId: string
@@ -179,6 +186,7 @@ export type MessageWhereInput = {
   NOT?: Prisma.MessageWhereInput | Prisma.MessageWhereInput[]
   id?: Prisma.StringFilter<"Message"> | string
   content?: Prisma.StringFilter<"Message"> | string
+  media?: Prisma.StringNullableFilter<"Message"> | string | null
   sendTime?: Prisma.DateTimeFilter<"Message"> | Date | string
   senderId?: Prisma.StringFilter<"Message"> | string
   chatId?: Prisma.StringFilter<"Message"> | string
@@ -190,6 +198,7 @@ export type MessageWhereInput = {
 export type MessageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  media?: Prisma.SortOrderInput | Prisma.SortOrder
   sendTime?: Prisma.SortOrder
   senderId?: Prisma.SortOrder
   chatId?: Prisma.SortOrder
@@ -204,6 +213,7 @@ export type MessageWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.MessageWhereInput[]
   NOT?: Prisma.MessageWhereInput | Prisma.MessageWhereInput[]
   content?: Prisma.StringFilter<"Message"> | string
+  media?: Prisma.StringNullableFilter<"Message"> | string | null
   sendTime?: Prisma.DateTimeFilter<"Message"> | Date | string
   senderId?: Prisma.StringFilter<"Message"> | string
   chatId?: Prisma.StringFilter<"Message"> | string
@@ -215,6 +225,7 @@ export type MessageWhereUniqueInput = Prisma.AtLeast<{
 export type MessageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  media?: Prisma.SortOrderInput | Prisma.SortOrder
   sendTime?: Prisma.SortOrder
   senderId?: Prisma.SortOrder
   chatId?: Prisma.SortOrder
@@ -229,6 +240,7 @@ export type MessageScalarWhereWithAggregatesInput = {
   NOT?: Prisma.MessageScalarWhereWithAggregatesInput | Prisma.MessageScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Message"> | string
   content?: Prisma.StringWithAggregatesFilter<"Message"> | string
+  media?: Prisma.StringNullableWithAggregatesFilter<"Message"> | string | null
   sendTime?: Prisma.DateTimeWithAggregatesFilter<"Message"> | Date | string
   senderId?: Prisma.StringWithAggregatesFilter<"Message"> | string
   chatId?: Prisma.StringWithAggregatesFilter<"Message"> | string
@@ -237,6 +249,7 @@ export type MessageScalarWhereWithAggregatesInput = {
 export type MessageCreateInput = {
   id?: string
   content: string
+  media?: string | null
   sendTime?: Date | string
   sender: Prisma.UserCreateNestedOneWithoutMessagesInput
   chat: Prisma.ChatCreateNestedOneWithoutMessagesInput
@@ -246,6 +259,7 @@ export type MessageCreateInput = {
 export type MessageUncheckedCreateInput = {
   id?: string
   content: string
+  media?: string | null
   sendTime?: Date | string
   senderId: string
   chatId: string
@@ -255,6 +269,7 @@ export type MessageUncheckedCreateInput = {
 export type MessageUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sendTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sender?: Prisma.UserUpdateOneRequiredWithoutMessagesNestedInput
   chat?: Prisma.ChatUpdateOneRequiredWithoutMessagesNestedInput
@@ -264,6 +279,7 @@ export type MessageUpdateInput = {
 export type MessageUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sendTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
   chatId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -273,6 +289,7 @@ export type MessageUncheckedUpdateInput = {
 export type MessageCreateManyInput = {
   id?: string
   content: string
+  media?: string | null
   sendTime?: Date | string
   senderId: string
   chatId: string
@@ -281,12 +298,14 @@ export type MessageCreateManyInput = {
 export type MessageUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sendTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MessageUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sendTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
   chatId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -310,6 +329,7 @@ export type MessageNullableScalarRelationFilter = {
 export type MessageCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  media?: Prisma.SortOrder
   sendTime?: Prisma.SortOrder
   senderId?: Prisma.SortOrder
   chatId?: Prisma.SortOrder
@@ -318,6 +338,7 @@ export type MessageCountOrderByAggregateInput = {
 export type MessageMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  media?: Prisma.SortOrder
   sendTime?: Prisma.SortOrder
   senderId?: Prisma.SortOrder
   chatId?: Prisma.SortOrder
@@ -326,6 +347,7 @@ export type MessageMaxOrderByAggregateInput = {
 export type MessageMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  media?: Prisma.SortOrder
   sendTime?: Prisma.SortOrder
   senderId?: Prisma.SortOrder
   chatId?: Prisma.SortOrder
@@ -434,6 +456,7 @@ export type MessageUncheckedUpdateManyWithoutChatNestedInput = {
 export type MessageCreateWithoutSenderInput = {
   id?: string
   content: string
+  media?: string | null
   sendTime?: Date | string
   chat: Prisma.ChatCreateNestedOneWithoutMessagesInput
   latestMessage?: Prisma.ChatCreateNestedOneWithoutLatestMessageInput
@@ -442,6 +465,7 @@ export type MessageCreateWithoutSenderInput = {
 export type MessageUncheckedCreateWithoutSenderInput = {
   id?: string
   content: string
+  media?: string | null
   sendTime?: Date | string
   chatId: string
   latestMessage?: Prisma.ChatUncheckedCreateNestedOneWithoutLatestMessageInput
@@ -479,6 +503,7 @@ export type MessageScalarWhereInput = {
   NOT?: Prisma.MessageScalarWhereInput | Prisma.MessageScalarWhereInput[]
   id?: Prisma.StringFilter<"Message"> | string
   content?: Prisma.StringFilter<"Message"> | string
+  media?: Prisma.StringNullableFilter<"Message"> | string | null
   sendTime?: Prisma.DateTimeFilter<"Message"> | Date | string
   senderId?: Prisma.StringFilter<"Message"> | string
   chatId?: Prisma.StringFilter<"Message"> | string
@@ -487,6 +512,7 @@ export type MessageScalarWhereInput = {
 export type MessageCreateWithoutLatestMessageInput = {
   id?: string
   content: string
+  media?: string | null
   sendTime?: Date | string
   sender: Prisma.UserCreateNestedOneWithoutMessagesInput
   chat: Prisma.ChatCreateNestedOneWithoutMessagesInput
@@ -495,6 +521,7 @@ export type MessageCreateWithoutLatestMessageInput = {
 export type MessageUncheckedCreateWithoutLatestMessageInput = {
   id?: string
   content: string
+  media?: string | null
   sendTime?: Date | string
   senderId: string
   chatId: string
@@ -508,6 +535,7 @@ export type MessageCreateOrConnectWithoutLatestMessageInput = {
 export type MessageCreateWithoutChatInput = {
   id?: string
   content: string
+  media?: string | null
   sendTime?: Date | string
   sender: Prisma.UserCreateNestedOneWithoutMessagesInput
   latestMessage?: Prisma.ChatCreateNestedOneWithoutLatestMessageInput
@@ -516,6 +544,7 @@ export type MessageCreateWithoutChatInput = {
 export type MessageUncheckedCreateWithoutChatInput = {
   id?: string
   content: string
+  media?: string | null
   sendTime?: Date | string
   senderId: string
   latestMessage?: Prisma.ChatUncheckedCreateNestedOneWithoutLatestMessageInput
@@ -545,6 +574,7 @@ export type MessageUpdateToOneWithWhereWithoutLatestMessageInput = {
 export type MessageUpdateWithoutLatestMessageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sendTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sender?: Prisma.UserUpdateOneRequiredWithoutMessagesNestedInput
   chat?: Prisma.ChatUpdateOneRequiredWithoutMessagesNestedInput
@@ -553,6 +583,7 @@ export type MessageUpdateWithoutLatestMessageInput = {
 export type MessageUncheckedUpdateWithoutLatestMessageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sendTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
   chatId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -577,6 +608,7 @@ export type MessageUpdateManyWithWhereWithoutChatInput = {
 export type MessageCreateManySenderInput = {
   id?: string
   content: string
+  media?: string | null
   sendTime?: Date | string
   chatId: string
 }
@@ -584,6 +616,7 @@ export type MessageCreateManySenderInput = {
 export type MessageUpdateWithoutSenderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sendTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chat?: Prisma.ChatUpdateOneRequiredWithoutMessagesNestedInput
   latestMessage?: Prisma.ChatUpdateOneWithoutLatestMessageNestedInput
@@ -592,6 +625,7 @@ export type MessageUpdateWithoutSenderInput = {
 export type MessageUncheckedUpdateWithoutSenderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sendTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chatId?: Prisma.StringFieldUpdateOperationsInput | string
   latestMessage?: Prisma.ChatUncheckedUpdateOneWithoutLatestMessageNestedInput
@@ -600,6 +634,7 @@ export type MessageUncheckedUpdateWithoutSenderInput = {
 export type MessageUncheckedUpdateManyWithoutSenderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sendTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chatId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -607,6 +642,7 @@ export type MessageUncheckedUpdateManyWithoutSenderInput = {
 export type MessageCreateManyChatInput = {
   id?: string
   content: string
+  media?: string | null
   sendTime?: Date | string
   senderId: string
 }
@@ -614,6 +650,7 @@ export type MessageCreateManyChatInput = {
 export type MessageUpdateWithoutChatInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sendTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sender?: Prisma.UserUpdateOneRequiredWithoutMessagesNestedInput
   latestMessage?: Prisma.ChatUpdateOneWithoutLatestMessageNestedInput
@@ -622,6 +659,7 @@ export type MessageUpdateWithoutChatInput = {
 export type MessageUncheckedUpdateWithoutChatInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sendTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
   latestMessage?: Prisma.ChatUncheckedUpdateOneWithoutLatestMessageNestedInput
@@ -630,6 +668,7 @@ export type MessageUncheckedUpdateWithoutChatInput = {
 export type MessageUncheckedUpdateManyWithoutChatInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sendTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -639,6 +678,7 @@ export type MessageUncheckedUpdateManyWithoutChatInput = {
 export type MessageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   content?: boolean
+  media?: boolean
   sendTime?: boolean
   senderId?: boolean
   chatId?: boolean
@@ -650,6 +690,7 @@ export type MessageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type MessageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   content?: boolean
+  media?: boolean
   sendTime?: boolean
   senderId?: boolean
   chatId?: boolean
@@ -660,6 +701,7 @@ export type MessageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type MessageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   content?: boolean
+  media?: boolean
   sendTime?: boolean
   senderId?: boolean
   chatId?: boolean
@@ -670,12 +712,13 @@ export type MessageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type MessageSelectScalar = {
   id?: boolean
   content?: boolean
+  media?: boolean
   sendTime?: boolean
   senderId?: boolean
   chatId?: boolean
 }
 
-export type MessageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "content" | "sendTime" | "senderId" | "chatId", ExtArgs["result"]["message"]>
+export type MessageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "content" | "media" | "sendTime" | "senderId" | "chatId", ExtArgs["result"]["message"]>
 export type MessageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sender?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   chat?: boolean | Prisma.ChatDefaultArgs<ExtArgs>
@@ -700,6 +743,7 @@ export type $MessagePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     content: string
+    media: string | null
     sendTime: Date
     senderId: string
     chatId: string
@@ -1131,6 +1175,7 @@ export interface Prisma__MessageClient<T, Null = never, ExtArgs extends runtime.
 export interface MessageFieldRefs {
   readonly id: Prisma.FieldRef<"Message", 'String'>
   readonly content: Prisma.FieldRef<"Message", 'String'>
+  readonly media: Prisma.FieldRef<"Message", 'String'>
   readonly sendTime: Prisma.FieldRef<"Message", 'DateTime'>
   readonly senderId: Prisma.FieldRef<"Message", 'String'>
   readonly chatId: Prisma.FieldRef<"Message", 'String'>

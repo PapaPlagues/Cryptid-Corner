@@ -62,26 +62,41 @@ const useChatMessages = (chatId: string) => {
   }, [socket, chatId, addMessage]);
 
   const sendMessage = useCallback(
-    (content: string) =>
+    (content: string, media?: File) =>
       new Promise<void>((resolve, reject) => {
         if (!socket || !isConnected || !chatId) {
           reject(new Error("Chat is not connected."));
           return;
         }
 
-        socket.emit(
-          "send_message",
-          chatId,
-          content,
-          (result?: { status?: string; message?: string }) => {
-            if (result?.status === "error") {
-              reject(new Error(result.message || "Unable to send message."));
-              return;
-            }
+        const handleResult = (
+          result?: { status?: string; message?: string },
+        ) => {
+          if (result?.status === "error") {
+            reject(new Error(result.message || "Unable to send message."));
+            return;
+          }
 
-            resolve();
-          },
-        );
+          resolve();
+        };
+
+        if (media) {
+          void media
+            .arrayBuffer()
+            .then((imageData) => {
+              socket.emit(
+                "send_message_image",
+                chatId,
+                content,
+                imageData,
+                handleResult,
+              );
+            })
+            .catch(reject);
+          return;
+        }
+
+        socket.emit("send_message", chatId, content, handleResult);
       }),
     [socket, isConnected, chatId],
   );

@@ -9,6 +9,7 @@ export type ChatUser = {
 export type Message = {
   id: string;
   content: string;
+  media: string | null;
   sendTime: string;
   chatId: string;
   sender: {

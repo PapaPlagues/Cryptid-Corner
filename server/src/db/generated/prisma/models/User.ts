@@ -28,6 +28,7 @@ export type UserMinAggregateOutputType = {
   id: string | null
   username: string | null
   password: string | null
+  isGuest: boolean | null
   bio: string | null
   avatar: string | null
 }
@@ -36,6 +37,7 @@ export type UserMaxAggregateOutputType = {
   id: string | null
   username: string | null
   password: string | null
+  isGuest: boolean | null
   bio: string | null
   avatar: string | null
 }
@@ -44,6 +46,7 @@ export type UserCountAggregateOutputType = {
   id: number
   username: number
   password: number
+  isGuest: number
   bio: number
   avatar: number
   _all: number
@@ -54,6 +57,7 @@ export type UserMinAggregateInputType = {
   id?: true
   username?: true
   password?: true
+  isGuest?: true
   bio?: true
   avatar?: true
 }
@@ -62,6 +66,7 @@ export type UserMaxAggregateInputType = {
   id?: true
   username?: true
   password?: true
+  isGuest?: true
   bio?: true
   avatar?: true
 }
@@ -70,6 +75,7 @@ export type UserCountAggregateInputType = {
   id?: true
   username?: true
   password?: true
+  isGuest?: true
   bio?: true
   avatar?: true
   _all?: true
@@ -151,6 +157,7 @@ export type UserGroupByOutputType = {
   id: string
   username: string
   password: string
+  isGuest: boolean
   bio: string
   avatar: string | null
   _count: UserCountAggregateOutputType | null
@@ -180,6 +187,7 @@ export type UserWhereInput = {
   id?: Prisma.StringFilter<"User"> | string
   username?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
+  isGuest?: Prisma.BoolFilter<"User"> | boolean
   bio?: Prisma.StringFilter<"User"> | string
   avatar?: Prisma.StringNullableFilter<"User"> | string | null
   following?: Prisma.UserListRelationFilter
@@ -196,6 +204,7 @@ export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  isGuest?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   avatar?: Prisma.SortOrderInput | Prisma.SortOrder
   following?: Prisma.UserOrderByRelationAggregateInput
@@ -215,6 +224,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   password?: Prisma.StringFilter<"User"> | string
+  isGuest?: Prisma.BoolFilter<"User"> | boolean
   bio?: Prisma.StringFilter<"User"> | string
   avatar?: Prisma.StringNullableFilter<"User"> | string | null
   following?: Prisma.UserListRelationFilter
@@ -231,6 +241,7 @@ export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  isGuest?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   avatar?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -245,6 +256,7 @@ export type UserScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
   username?: Prisma.StringWithAggregatesFilter<"User"> | string
   password?: Prisma.StringWithAggregatesFilter<"User"> | string
+  isGuest?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   bio?: Prisma.StringWithAggregatesFilter<"User"> | string
   avatar?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
 }
@@ -253,6 +265,7 @@ export type UserCreateInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserCreateNestedManyWithoutFollowersInput
@@ -269,6 +282,7 @@ export type UserUncheckedCreateInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserUncheckedCreateNestedManyWithoutFollowersInput
@@ -285,6 +299,7 @@ export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUpdateManyWithoutFollowersNestedInput
@@ -301,6 +316,7 @@ export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUncheckedUpdateManyWithoutFollowersNestedInput
@@ -317,6 +333,7 @@ export type UserCreateManyInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
 }
@@ -325,6 +342,7 @@ export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -333,6 +351,7 @@ export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -351,6 +370,7 @@ export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  isGuest?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   avatar?: Prisma.SortOrder
 }
@@ -359,6 +379,7 @@ export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  isGuest?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   avatar?: Prisma.SortOrder
 }
@@ -367,6 +388,7 @@ export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  isGuest?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   avatar?: Prisma.SortOrder
 }
@@ -402,6 +424,10 @@ export type UserUncheckedCreateNestedManyWithoutFollowingInput = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type NullableStringFieldUpdateOperationsInput = {
@@ -620,6 +646,7 @@ export type UserCreateWithoutFollowersInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserCreateNestedManyWithoutFollowersInput
@@ -635,6 +662,7 @@ export type UserUncheckedCreateWithoutFollowersInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserUncheckedCreateNestedManyWithoutFollowersInput
@@ -655,6 +683,7 @@ export type UserCreateWithoutFollowingInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   followers?: Prisma.UserCreateNestedManyWithoutFollowingInput
@@ -670,6 +699,7 @@ export type UserUncheckedCreateWithoutFollowingInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   followers?: Prisma.UserUncheckedCreateNestedManyWithoutFollowingInput
@@ -709,6 +739,7 @@ export type UserScalarWhereInput = {
   id?: Prisma.StringFilter<"User"> | string
   username?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
+  isGuest?: Prisma.BoolFilter<"User"> | boolean
   bio?: Prisma.StringFilter<"User"> | string
   avatar?: Prisma.StringNullableFilter<"User"> | string | null
 }
@@ -733,6 +764,7 @@ export type UserCreateWithoutPostsInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserCreateNestedManyWithoutFollowersInput
@@ -748,6 +780,7 @@ export type UserUncheckedCreateWithoutPostsInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserUncheckedCreateNestedManyWithoutFollowersInput
@@ -768,6 +801,7 @@ export type UserCreateWithoutPostLikesInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserCreateNestedManyWithoutFollowersInput
@@ -783,6 +817,7 @@ export type UserUncheckedCreateWithoutPostLikesInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserUncheckedCreateNestedManyWithoutFollowersInput
@@ -814,6 +849,7 @@ export type UserUpdateWithoutPostsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUpdateManyWithoutFollowersNestedInput
@@ -829,6 +865,7 @@ export type UserUncheckedUpdateWithoutPostsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUncheckedUpdateManyWithoutFollowersNestedInput
@@ -860,6 +897,7 @@ export type UserCreateWithoutCommentsInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserCreateNestedManyWithoutFollowersInput
@@ -875,6 +913,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserUncheckedCreateNestedManyWithoutFollowersInput
@@ -895,6 +934,7 @@ export type UserCreateWithoutCommentLikesInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserCreateNestedManyWithoutFollowersInput
@@ -910,6 +950,7 @@ export type UserUncheckedCreateWithoutCommentLikesInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserUncheckedCreateNestedManyWithoutFollowersInput
@@ -941,6 +982,7 @@ export type UserUpdateWithoutCommentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUpdateManyWithoutFollowersNestedInput
@@ -956,6 +998,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUncheckedUpdateManyWithoutFollowersNestedInput
@@ -987,6 +1030,7 @@ export type UserCreateWithoutChatsInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserCreateNestedManyWithoutFollowersInput
@@ -1002,6 +1046,7 @@ export type UserUncheckedCreateWithoutChatsInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserUncheckedCreateNestedManyWithoutFollowersInput
@@ -1038,6 +1083,7 @@ export type UserCreateWithoutMessagesInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserCreateNestedManyWithoutFollowersInput
@@ -1053,6 +1099,7 @@ export type UserUncheckedCreateWithoutMessagesInput = {
   id?: string
   username: string
   password: string
+  isGuest?: boolean
   bio?: string
   avatar?: string | null
   following?: Prisma.UserUncheckedCreateNestedManyWithoutFollowersInput
@@ -1084,6 +1131,7 @@ export type UserUpdateWithoutMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUpdateManyWithoutFollowersNestedInput
@@ -1099,6 +1147,7 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUncheckedUpdateManyWithoutFollowersNestedInput
@@ -1114,6 +1163,7 @@ export type UserUpdateWithoutFollowersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUpdateManyWithoutFollowersNestedInput
@@ -1129,6 +1179,7 @@ export type UserUncheckedUpdateWithoutFollowersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUncheckedUpdateManyWithoutFollowersNestedInput
@@ -1144,6 +1195,7 @@ export type UserUncheckedUpdateManyWithoutFollowersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1152,6 +1204,7 @@ export type UserUpdateWithoutFollowingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followers?: Prisma.UserUpdateManyWithoutFollowingNestedInput
@@ -1167,6 +1220,7 @@ export type UserUncheckedUpdateWithoutFollowingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followers?: Prisma.UserUncheckedUpdateManyWithoutFollowingNestedInput
@@ -1182,6 +1236,7 @@ export type UserUncheckedUpdateManyWithoutFollowingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1190,6 +1245,7 @@ export type UserUpdateWithoutPostLikesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUpdateManyWithoutFollowersNestedInput
@@ -1205,6 +1261,7 @@ export type UserUncheckedUpdateWithoutPostLikesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUncheckedUpdateManyWithoutFollowersNestedInput
@@ -1220,6 +1277,7 @@ export type UserUncheckedUpdateManyWithoutPostLikesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1228,6 +1286,7 @@ export type UserUpdateWithoutCommentLikesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUpdateManyWithoutFollowersNestedInput
@@ -1243,6 +1302,7 @@ export type UserUncheckedUpdateWithoutCommentLikesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUncheckedUpdateManyWithoutFollowersNestedInput
@@ -1258,6 +1318,7 @@ export type UserUncheckedUpdateManyWithoutCommentLikesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1266,6 +1327,7 @@ export type UserUpdateWithoutChatsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUpdateManyWithoutFollowersNestedInput
@@ -1281,6 +1343,7 @@ export type UserUncheckedUpdateWithoutChatsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   following?: Prisma.UserUncheckedUpdateManyWithoutFollowersNestedInput
@@ -1296,6 +1359,7 @@ export type UserUncheckedUpdateManyWithoutChatsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1398,6 +1462,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   username?: boolean
   password?: boolean
+  isGuest?: boolean
   bio?: boolean
   avatar?: boolean
   following?: boolean | Prisma.User$followingArgs<ExtArgs>
@@ -1415,6 +1480,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   username?: boolean
   password?: boolean
+  isGuest?: boolean
   bio?: boolean
   avatar?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1423,6 +1489,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   username?: boolean
   password?: boolean
+  isGuest?: boolean
   bio?: boolean
   avatar?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1431,11 +1498,12 @@ export type UserSelectScalar = {
   id?: boolean
   username?: boolean
   password?: boolean
+  isGuest?: boolean
   bio?: boolean
   avatar?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "password" | "bio" | "avatar", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "password" | "isGuest" | "bio" | "avatar", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   following?: boolean | Prisma.User$followingArgs<ExtArgs>
   followers?: boolean | Prisma.User$followersArgs<ExtArgs>
@@ -1466,6 +1534,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: string
     username: string
     password: string
+    isGuest: boolean
     bio: string
     avatar: string | null
   }, ExtArgs["result"]["user"]>
@@ -1902,6 +1971,7 @@ export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly username: Prisma.FieldRef<"User", 'String'>
   readonly password: Prisma.FieldRef<"User", 'String'>
+  readonly isGuest: Prisma.FieldRef<"User", 'Boolean'>
   readonly bio: Prisma.FieldRef<"User", 'String'>
   readonly avatar: Prisma.FieldRef<"User", 'String'>
 }

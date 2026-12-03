@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect } from "react";
 import { useUserStore } from "@/features/users/stores/users.store.js";
 import { ToastContext } from "@/shared/providers/ToastContext.js";
 
-const useUsers = () => {
+const useUsers = (enabled = true) => {
   const users = useUserStore((state) => state.users);
   const isLoading = useUserStore((state) => state.isLoadingUsers);
   const getUsers = useUserStore((state) => state.getUsers);
@@ -24,11 +24,12 @@ const useUsers = () => {
   );
 
   useEffect(() => {
+    if (!enabled) return;
     const controller = new AbortController();
     void loadUsers(controller.signal);
 
     return () => controller.abort();
-  }, [loadUsers]);
+  }, [enabled, loadUsers]);
 
   return { users, isLoading, refetch: () => loadUsers() };
 };

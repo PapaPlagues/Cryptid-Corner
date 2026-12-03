@@ -1,5 +1,5 @@
 import type { User } from "@/shared/types/user.types.js";
-import { buttonVariants } from "@/shared/components/ui/button.js";
+import { buttonVariants } from "@/shared/components/ui/button-variants.js";
 import {
   Avatar,
   AvatarFallback,

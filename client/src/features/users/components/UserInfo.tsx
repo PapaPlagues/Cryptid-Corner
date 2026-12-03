@@ -1,4 +1,7 @@
+import { MessageCircle } from "lucide-react";
+import { Link } from "react-router";
 import type { User } from "@/shared/types/user.types.js";
+import { useAuthStore } from "@/features/auth/stores/auth.store.js";
 import {
   Avatar,
   AvatarFallback,
@@ -35,6 +38,11 @@ const UserInfo = ({
   handleUnfollowUser,
   isLoadingFollow,
 }: UserInfoProps) => {
+  const currentUser = useAuthStore((state) => state.user);
+  const canSendMessage = currentUser && currentUser.id !== user.id;
+  const messageButtonClassName =
+    "w-full border border-primary/50 bg-primary text-primary-foreground shadow-[0_0_16px_rgb(198_40_53_/_0.22)] transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[0_0_20px_rgb(198_40_53_/_0.35)]";
+
   return (
     <header className="flex flex-col gap-4">
       {/* Username */}
@@ -65,13 +73,15 @@ const UserInfo = ({
             handleUnfollowUser={() => handleUnfollowUser(user.id)}
             isLoadingFollow={isLoadingFollow}
           />
-          <Button
-            variant="outline"
-            className="w-full border-0 bg-secondary text-foreground hover:bg-secondary/80"
-            disabled
-          >
-            Message
-          </Button>
+          {canSendMessage && (
+            <Button
+              className={messageButtonClassName}
+              render={<Link to="/chat" />}
+            >
+              <MessageCircle aria-hidden="true" />
+              Message
+            </Button>
+          )}
         </Card>
 
         {/* Stats */}
@@ -98,15 +108,17 @@ const UserInfo = ({
           />
         </div>
 
-        <div className="col-span-3 hidden items-center justify-center p-2 md:flex">
-          <Button
-            variant="outline"
-            className="w-full max-w-40 border-0 bg-secondary text-foreground hover:bg-secondary/80"
-            disabled
-          >
-            Send message
-          </Button>
-        </div>
+        {canSendMessage && (
+          <div className="col-span-3 hidden items-center justify-center p-2 md:flex">
+            <Button
+              className={`${messageButtonClassName} max-w-40`}
+              render={<Link to="/chat" />}
+            >
+              <MessageCircle aria-hidden="true" />
+              Send message
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* Bio */}

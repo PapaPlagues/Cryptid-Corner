@@ -3,6 +3,7 @@ import { uploadAvatar } from "#shared/adapters/supabase.client.js";
 import { DatabaseError } from "#shared/errors/DatabaseError.js";
 import * as userQueries from "#features/users/user.queries.js";
 import { formatUser } from "#features/users/user.service.js";
+import { validateInput } from "#shared/middleware/validations.js";
 
 const getAllUsers = async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -29,6 +30,7 @@ const getUser = async (
   next: NextFunction,
 ) => {
   try {
+    validateInput(req);
     const requester = req.user;
 
     if (!requester) {
@@ -80,11 +82,13 @@ const patchBio = async (
   res: Response,
   next: NextFunction,
 ) => {
-  if (!req.user) {
-    res.status(401).json({ error: "User is required " });
-    return;
-  }
   try {
+    validateInput(req);
+    if (!req.user) {
+      res.status(401).json({ error: "User is required" });
+      return;
+    }
+
     const userId = req.user.id;
     const bio = req.body.bio;
 
@@ -130,6 +134,7 @@ const getFollowing = async (
   next: NextFunction,
 ) => {
   try {
+    validateInput(req);
     if (!req.user) {
       res.status(401).json({ error: "Authentication required" });
       return;
@@ -153,6 +158,7 @@ const getFollowers = async (
   next: NextFunction,
 ) => {
   try {
+    validateInput(req);
     if (!req.user) {
       res.status(401).json({ error: "Authentication required" });
       return;
@@ -176,6 +182,7 @@ const followUser = async (
   next: NextFunction,
 ) => {
   try {
+    validateInput(req);
     if (!req.user) {
       res.status(401).json({ error: "Authentication required" });
       return;
@@ -198,6 +205,7 @@ const unfollowUser = async (
   next: NextFunction,
 ) => {
   try {
+    validateInput(req);
     if (!req.user) {
       res.status(401).json({ error: "Authentication required" });
       return;

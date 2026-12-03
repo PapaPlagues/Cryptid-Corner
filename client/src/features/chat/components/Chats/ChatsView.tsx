@@ -40,8 +40,20 @@ const ChatsView = ({
   refetchPublicChats,
 }: ChatsViewProps) => {
   const [isCreateChatModalOpen, setIsCreateChatModalOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const openCreateChatModal = () => setIsCreateChatModalOpen(true);
   const closeCreateChatModal = () => setIsCreateChatModalOpen(false);
+  const searchTerm = search.trim().toLowerCase();
+  const filterChats = (chatList: Chat[]) =>
+    chatList.filter((chat) =>
+      [chat.name, ...chat.users.map((user) => user.username)]
+        .filter((name): name is string => Boolean(name))
+        .some((name) => name.toLowerCase().includes(searchTerm)),
+    );
+  const filteredChats = searchTerm ? filterChats(chats) : chats;
+  const filteredPublicChats = searchTerm
+    ? filterChats(publicChats)
+    : publicChats;
 
   return (
     <div className="panel relative flex h-full w-full flex-col overflow-hidden">
@@ -64,6 +76,8 @@ const ChatsView = ({
           <Input
             placeholder="Search chats"
             aria-label="Search chats"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
             className="mx-2 mb-[18px] h-11 w-auto rounded-xl border-input bg-field px-4 text-[15px] focus-visible:border-primary-light focus-visible:ring-[3px] focus-visible:ring-primary/30"
           />
 
@@ -79,7 +93,13 @@ const ChatsView = ({
             >
               Public
             </SectionHeading>
-            <ChatsList chats={publicChats} isLoading={isLoadingPublicChats} />
+            <ChatsList
+              chats={filteredPublicChats}
+              isLoading={isLoadingPublicChats}
+              emptyMessage={
+                searchTerm ? "No chats match that search." : "No chats yet."
+              }
+            />
           </section>
 
           {/* Conversations */}
@@ -94,7 +114,13 @@ const ChatsView = ({
             >
               Conversations
             </SectionHeading>
-            <ChatsList chats={chats} isLoading={isLoadingChats} />
+            <ChatsList
+              chats={filteredChats}
+              isLoading={isLoadingChats}
+              emptyMessage={
+                searchTerm ? "No chats match that search." : "No chats yet."
+              }
+            />
           </section>
         </div>
       </SimpleBar>

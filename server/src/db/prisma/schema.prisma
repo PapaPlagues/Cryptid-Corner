@@ -17,6 +17,7 @@ model User {
   id       String  @id @default(uuid())
   username String  @unique
   password String
+  isGuest  Boolean @default(false)
   bio      String  @default("Thank you for visiting my profile")
   avatar   String?
 
@@ -76,6 +77,7 @@ model Chat {
 model Message {
   id       String   @id @default(uuid())
   content  String
+  media    String?
   sendTime DateTime @default(now())
 
   sender        User   @relation(fields: [senderId], references: [id])

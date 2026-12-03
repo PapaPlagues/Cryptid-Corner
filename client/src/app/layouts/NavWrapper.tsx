@@ -18,7 +18,7 @@ const NavWrapper = ({ children }: NavWrapperProps) => {
         <div className="relative z-10 flex min-h-0 flex-1 flex-col md:flex-row">
           <AppSidebar />
           <SidebarInset className="min-h-0 min-w-0 flex-1 overflow-hidden bg-transparent">
-            <div className="flex h-full min-h-0 min-w-0 w-full px-3 py-3 sm:px-5 lg:px-6">
+            <div className="flex h-full min-h-0 min-w-0 w-full px-3 pt-3 pb-20 sm:px-5 md:pb-3 lg:px-6">
               {children}
             </div>
           </SidebarInset>

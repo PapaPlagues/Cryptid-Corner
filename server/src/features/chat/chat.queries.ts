@@ -156,6 +156,33 @@ const createChatMessage = async (
   }
 };
 
+const updateChatMessageMedia = async (
+  messageId: string,
+  media: string,
+) => {
+  try {
+    return await prisma.message.update({
+      where: { id: messageId },
+      data: { media },
+      select: MESSAGE_SELECT,
+    });
+  } catch (err) {
+    console.error(err);
+    throw new DatabaseError("Unable to save message image");
+  }
+};
+
+const deleteChatMessage = async (messageId: string) => {
+  try {
+    return await prisma.message.delete({
+      where: { id: messageId },
+    });
+  } catch (err) {
+    console.error(err);
+    throw new DatabaseError("Unable to remove incomplete message");
+  }
+};
+
 const getChatMessages = async (chatId: string) => {
   try {
     const data = await prisma.chat.findFirst({
@@ -178,5 +205,7 @@ export {
   updateChatName,
   deleteChat,
   createChatMessage,
+  updateChatMessageMedia,
+  deleteChatMessage,
   getChatMessages,
 };

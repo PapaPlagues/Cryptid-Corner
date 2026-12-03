@@ -1,14 +1,22 @@
 import jwt from "jsonwebtoken";
 import type { Server } from "socket.io";
+import { origin as allowedOrigins } from "../config/corsOriginList.js";
 import {
   handleDisconnect,
   handleDisconnecting,
   handleJoinRoom,
   handleSendMessage,
+  handleSendMessageWithImage,
 } from "./socketListeners.js";
 
 const attachSocketListeners = (io: Server) => {
   io.use((socket, next) => {
+    const requestOrigin = socket.handshake.headers.origin;
+    if (!requestOrigin || !allowedOrigins.includes(requestOrigin)) {
+      next(new Error("Origin not allowed"));
+      return;
+    }
+
     const jwtSecret = process.env.JWT_SECRET;
     if (!jwtSecret) {
       next(new Error("JWT_SECRET is not defined"));
@@ -56,6 +64,17 @@ const attachSocketListeners = (io: Server) => {
     );
     socket.on("send_message", (chatId, content, callback) =>
       handleSendMessage(socket, chatId, content, callback),
+    );
+    socket.on(
+      "send_message_image",
+      (chatId, content, imageData, callback) =>
+        handleSendMessageWithImage(
+          socket,
+          chatId,
+          content,
+          imageData,
+          callback,
+        ),
     );
     socket.on("disconnecting", () => handleDisconnecting(socket));
     socket.on("disconnect", () => handleDisconnect(socket));

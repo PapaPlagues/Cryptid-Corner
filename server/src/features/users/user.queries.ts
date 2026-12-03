@@ -18,6 +18,21 @@ const createUser = async (username: string, password: string) => {
   }
 };
 
+const createGuestUser = async (username: string, password: string) => {
+  try {
+    return await prisma.user.create({
+      data: {
+        username,
+        password,
+        isGuest: true,
+      },
+    });
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+};
+
 const getUserByUsername = async (username: string) => {
   try {
     const user = await prisma.user.findUnique({
@@ -29,6 +44,38 @@ const getUserByUsername = async (username: string) => {
   } catch (err) {
     console.error;
     throw err;
+  }
+};
+
+const getGuestUserByUsername = async (username: string) => {
+  try {
+    return await prisma.user.findFirst({
+      where: {
+        username,
+        isGuest: true,
+      },
+    });
+  } catch (err) {
+    console.error(err);
+    throw err;
+  }
+};
+
+const markUserAsGuest = async (
+  userId: string,
+  hashedPassword: string,
+): Promise<void> => {
+  try {
+    await prisma.user.update({
+      where: { id: userId },
+      data: {
+        password: hashedPassword,
+        isGuest: true,
+      },
+    });
+  } catch (error) {
+    console.error(error);
+    throw error;
   }
 };
 
@@ -225,7 +272,10 @@ const unfollowUser = async (
 
 export {
   createUser,
+  createGuestUser,
   getUserByUsername,
+  getGuestUserByUsername,
+  markUserAsGuest,
   getAllUsers,
   getUserById,
   updateBio,

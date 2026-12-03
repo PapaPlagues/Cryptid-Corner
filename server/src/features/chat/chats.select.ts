@@ -5,7 +5,13 @@ const CHATS_SELECT = {
   name: true,
   type: true,
   avatar: true,
-  latestMessage: true,
+  latestMessage: {
+    select: {
+      id: true,
+      content: true,
+      sendTime: true,
+    },
+  },
   users: {
     select: USER_SELECT_BASIC,
   },
@@ -24,6 +30,7 @@ const CHAT_META_DATA_SELECT = {
 const MESSAGE_SELECT = {
   id: true,
   content: true,
+  media: true,
   sendTime: true,
   chatId: true,
   sender: {

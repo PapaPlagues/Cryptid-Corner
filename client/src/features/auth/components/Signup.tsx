@@ -77,11 +77,11 @@ const Signup = () => {
                 name="username"
                 value={formData.username}
                 onChange={handleChange}
-                minLength={1}
-                maxLength={36}
+                minLength={6}
+                maxLength={12}
                 autoCapitalize="off"
                 autoCorrect="off"
-                autoComplete="off"
+                autoComplete="username"
                 placeholder="Enter username"
                 required
               />
@@ -99,15 +99,16 @@ const Signup = () => {
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                minLength={1}
-                maxLength={36}
+                minLength={6}
+                maxLength={24}
+                autoComplete="new-password"
                 placeholder="Enter password"
                 required
               />
             </Field>
 
             <Field>
-              <FieldLabel>Confirm Password</FieldLabel>
+              <FieldLabel htmlFor="confirmPassword">Confirm Password</FieldLabel>
               <Input
                 className="h-11 border-accent/30 bg-accent/5 placeholder:text-muted-foreground focus-visible:ring-ring"
                 type="password"
@@ -115,8 +116,9 @@ const Signup = () => {
                 name="confirmPassword"
                 value={formData.confirmPassword}
                 onChange={handleChange}
-                minLength={1}
-                maxLength={36}
+                minLength={6}
+                maxLength={24}
+                autoComplete="new-password"
                 placeholder="Confirm password"
                 required
               />

@@ -13,6 +13,7 @@ import {
   error404Handler,
   errorHandler,
 } from "#shared/middleware/errorHandler.js";
+import { checkRequestOrigin } from "#shared/middleware/checkRequestOrigin.js";
 
 const app = express();
 app.use(
@@ -21,6 +22,7 @@ app.use(
     credentials: true,
   }),
 );
+app.use(checkRequestOrigin);
 
 // Middleware
 app.use(express.json());

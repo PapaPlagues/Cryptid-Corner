@@ -6,6 +6,10 @@ import { AuthenticationError } from "#shared/errors/AuthenticationError.js";
 import { DatabaseError } from "#shared/errors/DatabaseError.js";
 import { ValidationError } from "#shared/errors/ValidationErrors.js";
 import { validateInput } from "#shared/middleware/validations.js";
+import {
+  deletePostMedia,
+  uploadPostMedia,
+} from "#shared/adapters/supabase.client.js";
 
 const getOptionalQueryString = (
   value: unknown,
@@ -91,16 +95,41 @@ const createPost = async (req: Request, res: Response, next: NextFunction) => {
       return;
     }
 
+    validateInput(req);
     const requesterId = requester.id;
     const content = req.body.content;
     const post = await postQueries.createPost(requesterId, content);
 
-    // adds url to post
-    const formattedPost = formatPostData(post);
-    res.json(formattedPost);
+    if (!req.file) {
+      res.json(formatPostData(post));
+      return;
+    }
+
+    try {
+      const media = await uploadPostMedia(requesterId, post.id, req.file);
+      const postWithMedia = await postQueries.updatePostMedia(
+        requesterId,
+        post.id,
+        media,
+      );
+      res.json(formatPostData(postWithMedia));
+    } catch (error) {
+      try {
+        await deletePostMedia(requesterId, post.id);
+      } catch (cleanupError) {
+        console.error("Unable to clean up failed post image upload", cleanupError);
+      }
+
+      try {
+        await postQueries.deletePost(requesterId, post.id);
+      } catch (cleanupError) {
+        console.error("Unable to clean up post after image upload failure", cleanupError);
+      }
+      throw error;
+    }
+
   } catch (err) {
-    console.error(err);
-    throw err;
+    next(err);
   }
 };
 
@@ -110,6 +139,7 @@ const likePost = async (
   next: NextFunction,
 ) => {
   try {
+    validateInput(req);
     if (!req.user) {
       res.status(401).json({ error: "Authentication required" });
       return;
@@ -131,6 +161,7 @@ const unlikePost = async (
   next: NextFunction,
 ) => {
   try {
+    validateInput(req);
     if (!req.user) {
       res.status(401).json({ error: "Authentication required" });
       return;
@@ -152,6 +183,7 @@ const deletePost = async (
   next: NextFunction,
 ) => {
   try {
+    validateInput(req);
     const requester = req.user;
     if (!requester) {
       res.status(401).json({ error: "Authentication required" });
@@ -167,11 +199,15 @@ const deletePost = async (
       throw new AuthenticationError("Unable to delete post", 404);
     }
 
-    // Delete media on supabase (if present)
-
-    // Delete post on DB
     const deletedPost = await postQueries.deletePost(userId, postId);
     if (!deletedPost) throw new DatabaseError("Unable to delete post");
+    if (post.media) {
+      try {
+        await deletePostMedia(userId, postId);
+      } catch (mediaError) {
+        console.error("Unable to clean up deleted post image", mediaError);
+      }
+    }
     const formattedPost = formatPostData(deletedPost);
     res.json(formattedPost);
   } catch (err) {

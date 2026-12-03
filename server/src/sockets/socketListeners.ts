@@ -4,10 +4,58 @@ import { DatabaseError } from "#shared/errors/DatabaseError.js";
 import { AuthorizationError } from "#shared/errors/AuthorizationError.js";
 import { textCensor, profanityMatcher } from "#shared/services/textCensor.js";
 import { isUserAuthorizedForChat } from "#features/chat/chat.services.js";
+import {
+  deleteMessageMedia,
+  getSignedMessageMediaUrl,
+  uploadMessageMedia,
+} from "#shared/adapters/supabase.client.js";
 import type { Socket } from "socket.io";
 import type { SocketError } from "#shared/errors/SocketError.js";
 
 type SocketCallback = (result?: SocketError) => void;
+
+const toImageBuffer = (data: unknown): Buffer => {
+  if (Buffer.isBuffer(data)) return data;
+  if (data instanceof ArrayBuffer) return Buffer.from(data);
+  if (ArrayBuffer.isView(data)) {
+    return Buffer.from(data.buffer, data.byteOffset, data.byteLength);
+  }
+  throw new Error("Image payload is invalid");
+};
+
+const validateMessageContent = (chatId: string, content: string): void => {
+  if (
+    typeof chatId !== "string" ||
+    !chatId ||
+    typeof content !== "string" ||
+    !content ||
+    content.length > 250 ||
+    content.trim().length <= 0
+  ) {
+    throw new Error("Payload error");
+  }
+};
+
+const getAuthorizedChat = async (socket: Socket, chatId: string) => {
+  const chat = await chatQueries.getChatMetadata(chatId);
+  if (!chat) throw new DatabaseError("Unable to create message", 404);
+  if (!isUserAuthorizedForChat(chat, socket.data.user.id)) {
+    throw new AuthorizationError("Unable to create message");
+  }
+};
+
+const getCensoredContent = (content: string): string => {
+  const trimmedContent = content.trim();
+  return textCensor.applyTo(
+    trimmedContent,
+    profanityMatcher.getAllMatches(trimmedContent),
+  );
+};
+
+const emitMessage = (socket: Socket, chatId: string, message: unknown) => {
+  socket.to(chatId).emit("receive_message", message);
+  socket.emit("receive_message", message);
+};
 
 const handleJoinRoom = async (
   socket: Socket,
@@ -50,34 +98,74 @@ const handleSendMessage = async (
   callback?: SocketCallback,
 ) => {
   try {
-    if (
-      !chatId ||
-      !content ||
-      content.length > 250 ||
-      content.trim().length <= 0
-    ) {
-      throw Error("Payload error");
-    }
-    // Verify if user is authorized to message
-    const chat = await chatQueries.getChatMetadata(chatId);
-    if (!chat) throw new DatabaseError("Unable to create message", 404);
-    if (!isUserAuthorizedForChat(chat, socket.data.user.id)) {
-      throw new AuthorizationError("Unable to create message");
-    }
-    const censoredContent = textCensor.applyTo(
-      content.trim(),
-      profanityMatcher.getAllMatches(content.trim()),
-    );
+    validateMessageContent(chatId, content);
+    await getAuthorizedChat(socket, chatId);
     const message = await chatQueries.createChatMessage(
       chatId,
       socket.data.user.id,
-      censoredContent,
+      getCensoredContent(content),
     );
 
-    socket.to(chatId).emit("receive_message", message);
-    socket.emit("receive_message", message);
+    emitMessage(socket, chatId, message);
     callback?.();
   } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Unable to send message";
+    callback?.(createSocketError(message));
+  }
+};
+
+const handleSendMessageWithImage = async (
+  socket: Socket,
+  chatId: string,
+  content: string,
+  imageData: unknown,
+  callback?: SocketCallback,
+) => {
+  let messageId: string | null = null;
+  let mediaPath: string | null = null;
+
+  try {
+    validateMessageContent(chatId, content);
+    await getAuthorizedChat(socket, chatId);
+
+    const imageBuffer = toImageBuffer(imageData);
+    const message = await chatQueries.createChatMessage(
+      chatId,
+      socket.data.user.id,
+      getCensoredContent(content),
+    );
+    messageId = message.id;
+    mediaPath = await uploadMessageMedia(chatId, message.id, imageBuffer);
+
+    const messageWithMedia = await chatQueries.updateChatMessageMedia(
+      message.id,
+      mediaPath,
+    );
+    const messageForChat = {
+      ...messageWithMedia,
+      media: await getSignedMessageMediaUrl(mediaPath),
+    };
+
+    emitMessage(socket, chatId, messageForChat);
+    callback?.();
+  } catch (err) {
+    if (mediaPath) {
+      try {
+        await deleteMessageMedia(mediaPath);
+      } catch (cleanupError) {
+        console.error("Unable to clean up failed message image", cleanupError);
+      }
+    }
+
+    if (messageId) {
+      try {
+        await chatQueries.deleteChatMessage(messageId);
+      } catch (cleanupError) {
+        console.error("Unable to clean up incomplete chat message", cleanupError);
+      }
+    }
+
     const message =
       err instanceof Error ? err.message : "Unable to send message";
     callback?.(createSocketError(message));
@@ -98,6 +186,7 @@ const handleDisconnect = (socket: Socket) => {
 export {
   handleJoinRoom,
   handleSendMessage,
+  handleSendMessageWithImage,
   handleDisconnecting,
   handleDisconnect,
 };
