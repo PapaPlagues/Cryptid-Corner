@@ -17,15 +17,12 @@ community.
 
 ## Screenshots
 
-Add real screenshots to `docs/images/` when they are ready. No sample images
-are included yet.
-
 | View | Screenshot file |
 | --- | --- |
-| Home feed | `docs/images/home-feed.png` |
-| User profile | `docs/images/user-profile.png` |
-| Chat interface | `docs/images/chat-interface.png` |
-| Mobile layout | `docs/images/mobile-layout.png` |
+| Home feed | [Home Feed](docs/images/home-feed.png) |
+| User profile | [User Profile](docs/images/user-profile.png) |
+| Chat interface | [Chat Interface](docs/images/chat-interface.png) |
+| Mobile layout | [Mobile Layout](docs/images/mobile-layout.png) |
 
 ## Technology
 
