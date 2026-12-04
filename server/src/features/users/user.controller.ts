@@ -16,8 +16,9 @@ const getAllUsers = async (req: Request, res: Response, next: NextFunction) => {
     const requesterId = requester.id;
 
     const users = await userQueries.getAllUsers(requesterId);
+    const formattedUsers = users.map((user) => formatUser(user));
 
-    res.json({ users: users });
+    res.json({ users: formattedUsers });
   } catch (err) {
     console.error(err);
     throw err;
