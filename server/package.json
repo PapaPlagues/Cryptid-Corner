@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "tsx watch src/app/server.ts",
+    "dev": "tsx --conditions=development watch src/app/server.ts",
     "build": "tsc",
     "start": "node dist/app/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -14,9 +14,21 @@
   "license": "ISC",
   "type": "module",
   "imports": {
-    "#features/*": "./src/features/*",
-    "#db/*": "./src/db/*",
-    "#shared/*": "./src/shared/*"
+    "#features/*": {
+      "development": "./src/features/*",
+      "types": "./src/features/*",
+      "default": "./dist/features/*"
+    },
+    "#db/*": {
+      "development": "./src/db/*",
+      "types": "./src/db/*",
+      "default": "./dist/db/*"
+    },
+    "#shared/*": {
+      "development": "./src/shared/*",
+      "types": "./src/shared/*",
+      "default": "./dist/shared/*"
+    }
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.0",
