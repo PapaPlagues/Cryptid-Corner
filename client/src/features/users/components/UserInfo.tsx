@@ -39,6 +39,7 @@ const UserInfo = ({
   isLoadingFollow,
 }: UserInfoProps) => {
   const currentUser = useAuthStore((state) => state.user);
+  const isOwnProfile = currentUser?.id === user.id;
   const canSendMessage = currentUser && currentUser.id !== user.id;
   const messageButtonClassName =
     "w-full border border-primary/50 bg-primary text-primary-foreground shadow-[0_0_16px_rgb(198_40_53_/_0.22)] transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[0_0_20px_rgb(198_40_53_/_0.35)]";
@@ -65,24 +66,26 @@ const UserInfo = ({
         </div>
 
         {/* Mobile actions */}
-        <Card className="col-span-3 flex flex-col items-center justify-center gap-2 rounded-lg border-0 bg-transparent p-0 shadow-none md:hidden">
-          <FollowButton
-            userId={user.id}
-            isFollowing={user.isFollowing}
-            handleFollowUser={() => handleFollowUser(user.id)}
-            handleUnfollowUser={() => handleUnfollowUser(user.id)}
-            isLoadingFollow={isLoadingFollow}
-          />
-          {canSendMessage && (
-            <Button
-              className={messageButtonClassName}
-              render={<Link to="/chat" />}
-            >
-              <MessageCircle aria-hidden="true" />
-              Message
-            </Button>
-          )}
-        </Card>
+        {!isOwnProfile && (
+          <div className="col-span-3 flex flex-col items-center justify-center gap-2 md:hidden">
+            <FollowButton
+              userId={user.id}
+              isFollowing={user.isFollowing}
+              handleFollowUser={() => handleFollowUser(user.id)}
+              handleUnfollowUser={() => handleUnfollowUser(user.id)}
+              isLoadingFollow={isLoadingFollow}
+            />
+            {canSendMessage && (
+              <Button
+                className={messageButtonClassName}
+                render={<Link to="/chat" />}
+              >
+                <MessageCircle aria-hidden="true" />
+                Message
+              </Button>
+            )}
+          </div>
+        )}
 
         {/* Stats */}
         <div className="col-span-2 flex min-h-16 items-center justify-center px-1 py-3 md:row-span-2">

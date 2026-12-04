@@ -260,7 +260,7 @@ const ChatView = ({
           id="message-media"
           type="file"
           accept="image/jpeg,image/png,image/gif,image/webp"
-          className="sr-only"
+          className="peer sr-only"
           disabled={!isConnected || isSending}
           onChange={(event) => {
             handleImageChange(event.target.files?.[0]);
@@ -271,11 +271,11 @@ const ChatView = ({
           htmlFor="message-media"
           aria-label="Add an image"
           title="Add an image"
-          className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-accent hover:bg-secondary ${
+          className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:border-primary/50 hover:bg-secondary hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 ${
             !isConnected || isSending ? "pointer-events-none opacity-50" : ""
           }`}
         >
-          <Image className="size-5" />
+          <Image className="size-5" aria-hidden="true" />
         </label>
         <Textarea
           value={content}
@@ -284,7 +284,7 @@ const ChatView = ({
           maxLength={1000}
           rows={1}
           aria-label="Message"
-          className="h-9 min-h-9 max-h-24 resize-none rounded-lg border-input bg-background px-3 py-2 text-xs placeholder:text-muted-foreground"
+          className="h-9 min-h-9 max-h-24 min-w-0 flex-1 resize-none rounded-lg border-input bg-background px-3 py-2 text-xs placeholder:text-muted-foreground"
         />
         <Button
           type="submit"
