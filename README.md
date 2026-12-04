@@ -19,10 +19,10 @@ community.
 
 | View | Screenshot file |
 | --- | --- |
-| Home feed | [Home Feed](docs/images/home-feed.png) |
-| User profile | [User Profile](docs/images/user-profile.png) |
-| Chat interface | [Chat Interface](docs/images/chat-interface.png) |
-| Mobile layout | [Mobile Layout](docs/images/mobile-layout.png) |
+| Home feed | ![Home Feed](docs/images/home-feed.png) |
+| User profile | ![User Profile](docs/images/user-profile.png) |
+| Chat interface | ![Chat Interface](docs/images/chat-interface.png) |
+| Mobile layout | ![Mobile Layout](docs/images/mobile-layout.png) |
 
 ## Technology
 
