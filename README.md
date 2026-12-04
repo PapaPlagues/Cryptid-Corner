@@ -4,6 +4,8 @@ Cryptid Corner is a social platform for people who enjoy cryptids, folklore,
 mysterious creatures, strange stories, and sharing their interests with a
 community.
 
+🔗 [Live Demo](https://cryptid-corner.vercel.app/)
+
 ## What you can do
 
 - Sign up, log in, or enter using the configured guest account.
