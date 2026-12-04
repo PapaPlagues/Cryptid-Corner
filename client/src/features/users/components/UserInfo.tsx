@@ -88,15 +88,15 @@ const UserInfo = ({
         )}
 
         {/* Stats */}
-        <div className="col-span-2 flex min-h-16 items-center justify-center px-1 py-3 md:row-span-2">
+        <div className="col-span-2 row-start-2 flex min-h-16 items-center justify-center px-1 py-3 md:row-start-auto md:row-span-2">
           <UserStatBlock count={user.followersCount} label="Followers" />
         </div>
 
-        <div className="col-span-2 flex min-h-16 items-center justify-center px-1 py-3 md:row-span-2">
+        <div className="col-span-2 row-start-2 flex min-h-16 items-center justify-center px-1 py-3 md:row-start-auto md:row-span-2">
           <UserStatBlock count={user.followingCount} label="Following" />
         </div>
 
-        <div className="col-span-2 flex min-h-16 items-center justify-center px-1 py-3 md:row-span-2">
+        <div className="col-span-2 row-start-2 flex min-h-16 items-center justify-center px-1 py-3 md:row-start-auto md:row-span-2">
           <UserStatBlock count={user.postCount} label="Posts" />
         </div>
 
