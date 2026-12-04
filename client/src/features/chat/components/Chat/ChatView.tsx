@@ -261,7 +261,7 @@ const ChatView = ({
           type="file"
           accept="image/jpeg,image/png,image/gif,image/webp"
           className="peer sr-only"
-          disabled={!isConnected || isSending}
+          disabled={isSending}
           onChange={(event) => {
             handleImageChange(event.target.files?.[0]);
             event.target.value = "";
@@ -272,7 +272,7 @@ const ChatView = ({
           aria-label="Add an image"
           title="Add an image"
           className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:border-primary/50 hover:bg-secondary hover:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 ${
-            !isConnected || isSending ? "pointer-events-none opacity-50" : ""
+            isSending ? "pointer-events-none opacity-50" : ""
           }`}
         >
           <Image className="size-5" aria-hidden="true" />
