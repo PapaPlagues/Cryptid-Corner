@@ -89,13 +89,13 @@ const ChatView = ({
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const message = content.trim();
-    if (!message || isSending) return;
+    if ((!message && !selectedImage) || isSending) return;
 
     setIsSending(true);
     setSendError("");
 
     try {
-      await onSendMessage(message, selectedImage?.file);
+      await onSendMessage(message || "Image", selectedImage?.file);
       setContent("");
       setSelectedImage(null);
     } catch (error) {
@@ -289,7 +289,9 @@ const ChatView = ({
         <Button
           type="submit"
           className="btn-glow h-9 rounded-lg px-4 font-display text-xs tracking-wider"
-          disabled={!isConnected || !content.trim() || isSending}
+          disabled={
+            !isConnected || (!content.trim() && !selectedImage) || isSending
+          }
         >
           {isSending ? "Sending" : "Send"}
         </Button>
