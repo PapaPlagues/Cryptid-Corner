@@ -9,6 +9,9 @@ const CommentSection = ({ postId }: { postId: string }) => {
   const incrementCommentCount = usePostStore(
     (state) => state.incrementCommentCount,
   );
+  const decrementCommentCount = usePostStore(
+    (state) => state.decrementCommentCount,
+  );
 
   const {
     comments,
@@ -24,6 +27,12 @@ const CommentSection = ({ postId }: { postId: string }) => {
     incrementCommentCount(postId);
   };
 
+  const handleDeleteComment = async (commentId: string) => {
+    if (await deleteComment(commentId)) {
+      decrementCommentCount(postId);
+    }
+  };
+
   return (
     <section className="border-t border-border/70 bg-background/25">
       <div className="px-4 sm:px-5">
@@ -31,14 +40,14 @@ const CommentSection = ({ postId }: { postId: string }) => {
           currentUserId={userId}
           comments={comments}
           isLoadingComments={isLoadingComments}
-          deleteComment={deleteComment}
+          deleteComment={handleDeleteComment}
           toggleLike={toggleLike}
         />
       </div>
 
       <CommentInput
         onSubmit={handleCreateComment}
-        isSubmitting={isCreatingComment}
+        isSubmitting={isLoadingComments || isCreatingComment}
       />
     </section>
   );

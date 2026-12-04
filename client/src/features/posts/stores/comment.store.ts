@@ -13,112 +13,200 @@ type CommentsResponse = {
 };
 
 type CommentState = {
-  comments: Comment[];
-  commentsPostId: string | null;
+  commentsByPostId: Record<string, Comment[]>;
+  commentRequestIds: Record<string, number>;
+  commentVersions: Record<string, number>;
 
-  isLoadingComments: boolean;
-  isCreatingComment: boolean;
-  isDeletingComment: boolean;
-  isLoadingCommentLike: boolean;
+  isLoadingComments: Record<string, boolean>;
+  isCreatingComment: Record<string, boolean>;
+  isDeletingComment: Record<string, boolean>;
+  isLoadingCommentLike: Record<string, boolean>;
 
   getComments: (postId: string) => Promise<void>;
   createComment: (postId: string, content: string) => Promise<void>;
-  deleteComment: (commentId: string) => Promise<void>;
-  likeComment: (commentId: string) => Promise<void>;
-  unlikeComment: (commentId: string) => Promise<void>;
+  deleteComment: (postId: string, commentId: string) => Promise<void>;
+  likeComment: (postId: string, commentId: string) => Promise<void>;
+  unlikeComment: (postId: string, commentId: string) => Promise<void>;
 };
 
 const useCommentStore = create<CommentState>((set, get) => ({
-  comments: [],
-  commentsPostId: null,
+  commentsByPostId: {},
+  commentRequestIds: {},
+  commentVersions: {},
 
-  isLoadingComments: false,
-  isCreatingComment: false,
-  isDeletingComment: false,
-  isLoadingCommentLike: false,
+  isLoadingComments: {},
+  isCreatingComment: {},
+  isDeletingComment: {},
+  isLoadingCommentLike: {},
 
   getComments: async (postId) => {
-    set({
-      isLoadingComments: true,
-      commentsPostId: postId,
-      comments: [],
-    });
+    const requestId = (get().commentRequestIds[postId] ?? 0) + 1;
+    const commentsVersion = get().commentVersions[postId] ?? 0;
+
+    set((state) => ({
+      isLoadingComments: { ...state.isLoadingComments, [postId]: true },
+      commentRequestIds: {
+        ...state.commentRequestIds,
+        [postId]: requestId,
+      },
+      commentVersions: {
+        ...state.commentVersions,
+        [postId]: commentsVersion,
+      },
+    }));
 
     try {
       const data: CommentsResponse = await fetchComments(postId);
+      const state = get();
+      if (
+        state.commentRequestIds[postId] !== requestId ||
+        state.commentVersions[postId] !== commentsVersion
+      ) {
+        return;
+      }
 
-      // Prevent an older request from replacing comments
-      // if the user has switched to another post.
-      if (get().commentsPostId !== postId) return;
-
-      set({ comments: data.comments });
+      set((currentState) => ({
+        commentsByPostId: {
+          ...currentState.commentsByPostId,
+          [postId]: data.comments,
+        },
+      }));
+    } catch (error) {
+      const state = get();
+      if (
+        state.commentRequestIds[postId] !== requestId ||
+        state.commentVersions[postId] !== commentsVersion
+      ) {
+        return;
+      }
+      throw error;
     } finally {
-      if (get().commentsPostId === postId) {
-        set({ isLoadingComments: false });
+      if (get().commentRequestIds[postId] === requestId) {
+        set((state) => ({
+          isLoadingComments: {
+            ...state.isLoadingComments,
+            [postId]: false,
+          },
+        }));
       }
     }
   },
 
   createComment: async (postId, content) => {
-    set({ isCreatingComment: true });
+    set((state) => ({
+      isCreatingComment: { ...state.isCreatingComment, [postId]: true },
+    }));
 
     try {
       const comment = await createCommentRequest(postId, content);
 
       set((state) => ({
-        comments:
-          state.commentsPostId === postId
-            ? [...state.comments, comment]
-            : state.comments,
+        commentsByPostId: {
+          ...state.commentsByPostId,
+          [postId]: [...(state.commentsByPostId[postId] ?? []), comment],
+        },
+        commentVersions: {
+          ...state.commentVersions,
+          [postId]: (state.commentVersions[postId] ?? 0) + 1,
+        },
       }));
     } finally {
-      set({ isCreatingComment: false });
+      set((state) => ({
+        isCreatingComment: { ...state.isCreatingComment, [postId]: false },
+      }));
     }
   },
 
-  deleteComment: async (commentId) => {
-    set({ isDeletingComment: true });
+  deleteComment: async (postId, commentId) => {
+    set((state) => ({
+      isDeletingComment: { ...state.isDeletingComment, [postId]: true },
+    }));
 
     try {
       await deleteCommentRequest(commentId);
 
       set((state) => ({
-        comments: state.comments.filter((comment) => comment.id !== commentId),
+        commentsByPostId: {
+          ...state.commentsByPostId,
+          [postId]: (state.commentsByPostId[postId] ?? []).filter(
+            (comment) => comment.id !== commentId,
+          ),
+        },
+        commentVersions: {
+          ...state.commentVersions,
+          [postId]: (state.commentVersions[postId] ?? 0) + 1,
+        },
       }));
     } finally {
-      set({ isDeletingComment: false });
+      set((state) => ({
+        isDeletingComment: { ...state.isDeletingComment, [postId]: false },
+      }));
     }
   },
 
-  likeComment: async (commentId) => {
-    set({ isLoadingCommentLike: true });
+  likeComment: async (postId, commentId) => {
+    set((state) => ({
+      isLoadingCommentLike: {
+        ...state.isLoadingCommentLike,
+        [postId]: true,
+      },
+    }));
 
     try {
       const updatedComment = await createCommentLikeRequest(commentId);
 
       set((state) => ({
-        comments: state.comments.map((comment) =>
-          comment.id === commentId ? updatedComment : comment,
-        ),
+        commentsByPostId: {
+          ...state.commentsByPostId,
+          [postId]: (state.commentsByPostId[postId] ?? []).map((comment) =>
+            comment.id === commentId ? updatedComment : comment,
+          ),
+        },
+        commentVersions: {
+          ...state.commentVersions,
+          [postId]: (state.commentVersions[postId] ?? 0) + 1,
+        },
       }));
     } finally {
-      set({ isLoadingCommentLike: false });
+      set((state) => ({
+        isLoadingCommentLike: {
+          ...state.isLoadingCommentLike,
+          [postId]: false,
+        },
+      }));
     }
   },
 
-  unlikeComment: async (commentId) => {
-    set({ isLoadingCommentLike: true });
+  unlikeComment: async (postId, commentId) => {
+    set((state) => ({
+      isLoadingCommentLike: {
+        ...state.isLoadingCommentLike,
+        [postId]: true,
+      },
+    }));
 
     try {
       const updatedComment = await deleteCommentLikeRequest(commentId);
 
       set((state) => ({
-        comments: state.comments.map((comment) =>
-          comment.id === commentId ? updatedComment : comment,
-        ),
+        commentsByPostId: {
+          ...state.commentsByPostId,
+          [postId]: (state.commentsByPostId[postId] ?? []).map((comment) =>
+            comment.id === commentId ? updatedComment : comment,
+          ),
+        },
+        commentVersions: {
+          ...state.commentVersions,
+          [postId]: (state.commentVersions[postId] ?? 0) + 1,
+        },
       }));
     } finally {
-      set({ isLoadingCommentLike: false });
+      set((state) => ({
+        isLoadingCommentLike: {
+          ...state.isLoadingCommentLike,
+          [postId]: false,
+        },
+      }));
     }
   },
 }));

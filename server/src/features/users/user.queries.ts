@@ -82,6 +82,11 @@ const markUserAsGuest = async (
 const getAllUsers = async (requesterId: string) => {
   try {
     const users = await prisma.user.findMany({
+      where: {
+        id: {
+          not: requesterId,
+        },
+      },
       select: userSelect(requesterId),
     });
 

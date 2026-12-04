@@ -143,7 +143,7 @@ const createChat = async (
       return;
     }
 
-    const userIdArray = [...req.body.userIds, requester.id];
+    const userIdArray = [...new Set([...req.body.userIds, requester.id])];
 
     // Check whether a chat already exists between these users
     const existingChat = await chatQueries.getChatBySignature(userIdArray);

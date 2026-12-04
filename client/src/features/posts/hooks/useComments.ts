@@ -1,11 +1,20 @@
 import { useCommentStore } from "@/features/posts/stores/comment.store.js";
 import { useCallback, useContext, useEffect } from "react";
 import { ToastContext } from "@/shared/providers/ToastContext.js";
+import type { Comment } from "@/shared/types/comment.types.js";
+
+const EMPTY_COMMENTS: Comment[] = [];
 
 const useComments = (postId: string) => {
-  const comments = useCommentStore((state) => state.comments);
-  const isLoadingComments = useCommentStore((state) => state.isLoadingComments);
-  const isCreatingComment = useCommentStore((state) => state.isCreatingComment);
+  const comments = useCommentStore(
+    (state) => state.commentsByPostId[postId] ?? EMPTY_COMMENTS,
+  );
+  const isLoadingComments = useCommentStore(
+    (state) => state.isLoadingComments[postId] ?? false,
+  );
+  const isCreatingComment = useCommentStore(
+    (state) => state.isCreatingComment[postId] ?? false,
+  );
 
   const getComments = useCommentStore((state) => state.getComments);
   const createComment = useCommentStore((state) => state.createComment);
@@ -43,24 +52,26 @@ const useComments = (postId: string) => {
   }, [getComments, postId, reportError]);
 
   const deleteCommentWithToast = useCallback(
-    async (commentId: string) => {
+    async (commentId: string): Promise<boolean> => {
       try {
-        await deleteComment(commentId);
+        await deleteComment(postId, commentId);
+        return true;
       } catch (error) {
         reportError(error, "Unable to delete comment.");
+        return false;
       }
     },
-    [deleteComment, reportError],
+    [deleteComment, postId, reportError],
   );
 
   const toggleLike = useCallback(
     (commentId: string, hasLiked: boolean) => {
       const updateLike = hasLiked ? unlikeComment : likeComment;
-      void updateLike(commentId).catch((error: unknown) =>
+      void updateLike(postId, commentId).catch((error: unknown) =>
         reportError(error, "Unable to update comment like."),
       );
     },
-    [likeComment, reportError, unlikeComment],
+    [likeComment, postId, reportError, unlikeComment],
   );
 
   return {

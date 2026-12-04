@@ -48,6 +48,7 @@ type PostState = {
   likePost: (postId: string) => Promise<void>;
   unlikePost: (postId: string) => Promise<void>;
   incrementCommentCount: (postId: string) => void;
+  decrementCommentCount: (postId: string) => void;
   setFeedType: (feedType: FeedType) => void;
 };
 
@@ -181,6 +182,16 @@ const usePostStore = create<PostState>((set, get) => ({
       posts: state.posts.map((post) =>
         post.id === postId
           ? { ...post, commentCount: post.commentCount + 1 }
+          : post,
+      ),
+    }));
+  },
+
+  decrementCommentCount: (postId) => {
+    set((state) => ({
+      posts: state.posts.map((post) =>
+        post.id === postId
+          ? { ...post, commentCount: Math.max(0, post.commentCount - 1) }
           : post,
       ),
     }));
