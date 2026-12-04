@@ -126,7 +126,7 @@ const UserInfo = ({
         <h3 className="mb-2 font-heading text-lg text-foreground">About</h3>
         <p className="text-sm leading-6 text-text-secondary">
           {user.bio ||
-            "This cryptid hasn't shared anything about themselves yet."}
+            "This community member hasn't added a bio yet."}
         </p>
       </Card>
     </header>

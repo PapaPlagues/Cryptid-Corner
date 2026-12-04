@@ -77,7 +77,7 @@ const PostFeedView = ({
               onClick={() => handleFeedChange("all")}
               disabled={isLoadingInit}
             >
-              All
+              All posts
             </button>
           </div>
 

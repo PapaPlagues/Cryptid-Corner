@@ -83,7 +83,7 @@ const Post = ({
               />
               <DropdownMenuContent align="end">
                 <DropdownMenuItem
-                  className="text-destructive focus:text-destructive"
+                  variant="destructive"
                   disabled={isDeletingPost}
                   onClick={() => deletePost(post.id)}
                 >
@@ -125,6 +125,9 @@ const Post = ({
           count={post.commentCount}
           onClick={() => setIsShowingComments(!isShowingComments)}
           icon={MessageCircle}
+          isActive={isShowingComments}
+          activeClassName="text-sky-300"
+          activeButtonClassName="bg-sky-400/10 text-sky-300 hover:bg-sky-400/15 hover:text-sky-200"
         />
       </footer>
       {isShowingComments && <CommentSection postId={post.id} />}

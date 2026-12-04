@@ -213,7 +213,7 @@
 
 /* Posts */
 @utility post-card {
-  @apply rounded-[18px] border border-border bg-card px-6 py-[22px];
+  @apply rounded-[18px] border border-border bg-card;
   transition:
     border-color 0.2s,
     transform 0.2s;

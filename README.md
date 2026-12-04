@@ -15,9 +15,9 @@ Configure the backend in `server/.env`:
 - `SUPABASE_KEY` (server-only key with Storage admin permissions)
 - `GUEST_USERNAME` and `GUEST_PASSWORD`
 - `CLIENT_URI` and `SERVER_URI` (origins, without a trailing slash)
-- `SOCKET_ADMIN_USERNAME` and `SOCKET_ADMIN_PASSWORD`
 - Optional: `PORT`, `COOKIE_SAME_SITE`, and
-  `SUPABASE_DEFAULT_GROUP_CHAT_AVATAR`
+  `SUPABASE_DEFAULT_GROUP_CHAT_AVATAR`. `SOCKET_ADMIN_USERNAME` and
+  `SOCKET_ADMIN_PASSWORD` are only needed for the development Socket.IO Admin UI.
 
 Configure the frontend in `client/.env`:
 
@@ -61,3 +61,4 @@ Set `COOKIE_SAME_SITE=none` for deployments on unrelated domains; this requires
 Run `npm run build` in both `server` and `client` before deployment.
 State-changing API requests and authenticated socket connections must come from
 the configured `CLIENT_URI` or `SERVER_URI` origins.
+The Socket.IO Admin UI is disabled when `NODE_ENV=production`.

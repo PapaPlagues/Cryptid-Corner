@@ -19,7 +19,7 @@ const FollowButton = ({
   const currentUser = useAuthStore((state) => state.user);
 
   if (userId === currentUser?.id) {
-    return <span className="text-sm text-muted-foreground">Hey, it's me!</span>;
+    return <span></span>;
   }
 
   if (isFollowing) {

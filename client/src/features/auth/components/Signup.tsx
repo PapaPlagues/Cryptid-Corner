@@ -61,7 +61,7 @@ const Signup = () => {
       {/* Signup Introduction */}
       <div>
         <h2 className="text-center font-heading text-2xl font-semibold leading-tight">
-          Find your kind of weird.
+          Join fellow cryptid fans, folklore lovers, and curious minds.
         </h2>
       </div>
 

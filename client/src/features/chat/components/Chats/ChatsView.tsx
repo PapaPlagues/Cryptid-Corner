@@ -91,13 +91,13 @@ const ChatsView = ({
                 />
               }
             >
-              Public
+              Public chats
             </SectionHeading>
             <ChatsList
               chats={filteredPublicChats}
               isLoading={isLoadingPublicChats}
               emptyMessage={
-                searchTerm ? "No chats match that search." : "No chats yet."
+                searchTerm ? "No chats match that search." : "No public chats yet."
               }
             />
           </section>
@@ -112,13 +112,15 @@ const ChatsView = ({
                 />
               }
             >
-              Conversations
+              Your conversations
             </SectionHeading>
             <ChatsList
               chats={filteredChats}
               isLoading={isLoadingChats}
               emptyMessage={
-                searchTerm ? "No chats match that search." : "No chats yet."
+                searchTerm
+                  ? "No conversations match that search."
+                  : "No conversations yet. Start one with someone from the community."
               }
             />
           </section>

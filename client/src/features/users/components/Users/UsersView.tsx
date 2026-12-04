@@ -30,10 +30,10 @@ const UsersView = ({
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
             <p className="font-heading text-xs font-semibold tracking-widest text-primary uppercase">
-              Cryptid directory
+              Community directory
             </p>
             <h1 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-              Users
+              Community
             </h1>
             <p className="text-sm text-text-secondary">
               Meet the curious minds in the community.
@@ -46,7 +46,7 @@ const UsersView = ({
         </div>
 
         <Input
-          placeholder="Search for a user"
+          placeholder="Search community members"
           className="bg-background/70"
           type="text"
           value={filter}
@@ -61,7 +61,7 @@ const UsersView = ({
           </p>
         ) : filteredUsers.length === 0 ? (
           <p className="px-3 py-4 text-sm text-muted-foreground">
-            No users found.
+            No community members found.
           </p>
         ) : (
           <UsersList users={filteredUsers} />

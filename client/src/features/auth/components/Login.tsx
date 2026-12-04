@@ -113,7 +113,7 @@ const Login = () => {
             variant="outline"
             className="w-full border-border bg-secondary text-foreground hover:bg-secondary/80 hover:text-foreground"
           >
-            Just passing by? Log in as Guest
+            Take a look around as a guest
           </Button>
         </Field>
       </form>

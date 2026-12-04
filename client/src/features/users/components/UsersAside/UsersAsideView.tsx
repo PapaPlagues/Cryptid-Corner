@@ -14,10 +14,10 @@ const UsersAsideView = ({ users, isLoadingUsers }: UsersAsideViewProps) => {
     <section className="flex w-full flex-col gap-4">
       <header className="flex flex-col gap-1 border-b border-primary/40 pb-3">
         <h2 className="font-display text-base text-primary-light">
-          Fellow Watchers
+          Meet the community
         </h2>
         <p className="text-xs leading-relaxed text-text-secondary">
-          Meet more of the curious.
+          A few curious minds to get you started.
         </p>
       </header>
 
@@ -46,11 +46,11 @@ const UsersAsideView = ({ users, isLoadingUsers }: UsersAsideViewProps) => {
 
       <Link
         to="/users"
-        className="btn-glow group flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="btn-glow group flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-center text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         Explore the community
         <ArrowRight
-          className="size-4 text-primary transition-transform group-hover:translate-x-0.5"
+          className="size-4 text-primary-foreground transition-transform group-hover:translate-x-0.5"
           aria-hidden="true"
         />
       </Link>

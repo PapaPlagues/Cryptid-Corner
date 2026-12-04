@@ -36,10 +36,10 @@ const CommentInput = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex items-center gap-3 border-t border-border/60 bg-card/35 px-4 py-4 sm:px-5"
+      className="flex items-center gap-3 bg-card/35 px-4 pt-2 pb-4 sm:px-5"
     >
       <Input
-        placeholder="Write a comment..."
+        placeholder="Add to the discussion..."
         value={content}
         onChange={(e) => setContent(e.target.value)}
         disabled={isSubmitting}

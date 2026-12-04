@@ -11,28 +11,31 @@ import { seedSupabaseBuckets } from "../scripts/seedSupabaseBuckets.js";
 import { seedGuestAccount } from "../scripts/seedGuestAccount.js";
 
 const server = createServer(app);
+const isProduction = process.env.NODE_ENV === "production";
 const io = new Server(server, {
   cors: {
-    origin: [...origin, "https://admin.socket.io"],
+    origin: isProduction ? origin : [...origin, "https://admin.socket.io"],
     credentials: true,
   },
 });
 
-const adminUsername = process.env.SOCKET_ADMIN_USERNAME;
-const adminPassword = process.env.SOCKET_ADMIN_PASSWORD;
+if (!isProduction) {
+  const adminUsername = process.env.SOCKET_ADMIN_USERNAME;
+  const adminPassword = process.env.SOCKET_ADMIN_PASSWORD;
 
-if (!adminUsername || !adminPassword) {
-  throw new Error("Missing Socket.IO Admin UI Credentials");
+  if (!adminUsername || !adminPassword) {
+    throw new Error("Missing Socket.IO Admin UI Credentials");
+  }
+
+  instrument(io, {
+    auth: {
+      type: "basic",
+      username: adminUsername,
+      password: await bcrypt.hash(adminPassword, 10),
+    },
+    mode: "development",
+  });
 }
-
-instrument(io, {
-  auth: {
-    type: "basic",
-    username: adminUsername,
-    password: await bcrypt.hash(adminPassword, 10),
-  },
-  mode: "development",
-});
 
 attachSocketListeners(io);
 

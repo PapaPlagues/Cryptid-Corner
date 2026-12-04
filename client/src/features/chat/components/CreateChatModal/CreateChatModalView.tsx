@@ -40,7 +40,7 @@ const CreateChatModalView = ({
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (selected.length === 0) {
-      setError("Pick at least one person.");
+      setError("Choose at least one community member.");
       return;
     }
 
@@ -52,12 +52,12 @@ const CreateChatModalView = ({
   };
 
   return (
-    <Modal open={open} closeModal={closeModal} title="New Conversation">
+    <Modal open={open} closeModal={closeModal} title="Start a conversation">
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <input
           className="field"
-          placeholder="Search users"
-          aria-label="Search users"
+          placeholder="Find community members"
+          aria-label="Find community members"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -69,7 +69,7 @@ const CreateChatModalView = ({
           )}
           {!isLoadingUsers && filteredUsers.length === 0 && (
             <p className="px-2 py-3 text-sm text-muted-foreground">
-              No users found.
+              No community members match that search.
             </p>
           )}
           {filteredUsers.map((user) => (

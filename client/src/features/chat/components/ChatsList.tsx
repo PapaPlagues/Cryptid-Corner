@@ -10,7 +10,7 @@ type ChatsListProps = {
 const ChatsList = ({
   chats,
   isLoading,
-  emptyMessage = "No chats yet.",
+  emptyMessage = "No conversations yet.",
 }: ChatsListProps) => {
   const { pathname } = useLocation();
 

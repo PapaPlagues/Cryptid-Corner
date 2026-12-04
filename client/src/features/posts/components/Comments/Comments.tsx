@@ -50,7 +50,7 @@ const Comments = ({
         <div>
           <p className="text-sm font-semibold">No comments yet</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Be the first to join the conversation.
+            Kick off the conversation with a thought, theory, or favorite detail.
           </p>
         </div>
       </div>
@@ -106,7 +106,7 @@ const Comments = ({
                       />
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem
-                          className="text-destructive focus:text-destructive"
+                          variant="destructive"
                           onClick={() => deleteComment(comment.id)}
                         >
                           Delete comment

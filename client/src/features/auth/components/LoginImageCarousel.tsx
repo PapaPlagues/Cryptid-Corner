@@ -7,17 +7,20 @@ import {
 } from "@/shared/components/ui/carousel.js";
 import Autoplay from "embla-carousel-autoplay";
 import { CarouselCaption } from "@/features/auth/components/CarouselCaption.js";
+import imageOne from "../../../assets/images/login-photo-1.avif";
+import imageTwo from "../../../assets/images/login-photo-2.avif";
+import imageThree from "../../../assets/images/login-photo-3.jpg";
 
 const LoginImageCarousel = () => {
   return (
     <div className="relative hidden min-h-screen overflow-hidden bg-card lg:block">
       <Carousel className="h-full w-full" plugins={[Autoplay({ delay: 6000 })]}>
         <CarouselContent className="ml-0 h-screen">
-          {/* Slide 1 - Sightings */}
+          {/* Slide 1 - Stories */}
           <CarouselItem className="relative h-screen pl-0">
             <img
-              src="https://placehold.co/800x1200/27272B/E8E4DE?text=Sightings"
-              alt="Sightings placeholder"
+              src={imageOne}
+              alt="Stories and folklore placeholder"
               className="absolute inset-0 h-full w-full object-cover"
             />
 
@@ -28,15 +31,15 @@ const LoginImageCarousel = () => {
             {/* Image Caption */}
             <CarouselCaption
               category="share"
-              title="Seen anything weird lately?"
-              description="Spotted something in the woods? Had a ghostly encounter? We'd love to hear about it!"
+              title="Got a favorite cryptid?"
+              description="Share a story, theory, or curious find with people who love the unexplained."
             />
           </CarouselItem>
 
           {/* Slide 2 - Discover */}
           <CarouselItem className="relative h-screen pl-0">
             <img
-              src="https://placehold.co/800x1200/202023/E8E4DE?text=Discover"
+              src={imageTwo}
               alt="Discover placeholder"
               className="absolute inset-0 h-full w-full object-cover"
             />
@@ -45,17 +48,16 @@ const LoginImageCarousel = () => {
 
             {/* Image Caption */}
             <CarouselCaption
-              category="  EXPLORE"
-              title=" There's something out there!"
-              description=" Discover strange creatures, spooky stories, local legends, and
-                mysteries from around the world."
+              category="Explore"
+              title="Curious about the unexplained?"
+              description="Explore cryptids, folklore, strange stories, and mysteries from around the world."
             />
           </CarouselItem>
 
           {/* Slide 3 - Community */}
           <CarouselItem className="relative h-screen pl-0">
             <img
-              src="https://placehold.co/800x1200/35353B/E8E4DE?text=Community"
+              src={imageThree}
               alt="Community placeholder"
               className="absolute inset-0 h-full w-full object-cover"
             />
@@ -65,9 +67,8 @@ const LoginImageCarousel = () => {
             {/* Image Caption */}
             <CarouselCaption
               category="Connect"
-              title="Find your kind of weird."
-              description="Join conversations, exchange theories, and meet people who are
-                just as fascinated by the unexplained as you are."
+              title="Find your people."
+              description="Join conversations, trade theories, and meet fellow enthusiasts who love the unexplained."
             />
           </CarouselItem>
         </CarouselContent>

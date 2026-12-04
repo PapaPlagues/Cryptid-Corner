@@ -70,7 +70,7 @@ const CreatePost = () => {
   return (
     <form onSubmit={handleSubmit} className="composer flex flex-col gap-3">
       <Input
-        placeholder="Share a sighting or story..."
+        placeholder="What's on your mind, fellow cryptid enthusiast?"
         maxLength={100}
         value={content}
         onChange={(e) => setContent(e.target.value)}
