@@ -62,7 +62,7 @@ const AppSidebar = () => {
         </div>
       </SidebarHeader>
 
-      <SidebarContent className="flex min-w-0 flex-1 flex-row items-center px-1 md:block md:px-2 md:pt-3">
+      <SidebarContent className="flex min-w-0 flex-[5] flex-row items-center px-1 md:flex-1 md:block md:px-2 md:pt-3">
         <SidebarGroup className="w-auto min-w-0 flex-1 p-0 md:w-full md:p-2">
           <SidebarGroupLabel className="sr-only">Explore</SidebarGroupLabel>
 
@@ -94,10 +94,10 @@ const AppSidebar = () => {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="flex-none px-1 py-0 md:px-2 md:pb-4">
+      <SidebarFooter className="flex-1 flex-row items-center px-1 py-0 md:flex-none md:flex-col md:px-2 md:pb-4">
         {user && (
-          <SidebarMenu>
-            <SidebarMenuItem>
+          <SidebarMenu className="flex-row justify-around gap-1 md:flex-col md:gap-2">
+            <SidebarMenuItem className="w-auto flex-1 md:w-full md:flex-none">
               <SidebarMenuButton
                 tooltip="Logout"
                 size="lg"

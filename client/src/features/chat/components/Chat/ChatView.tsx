@@ -1,6 +1,8 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ArrowLeft, Image, X } from "lucide-react";
+import SimpleBar from "simplebar-react";
+import "simplebar-react/dist/simplebar.min.css";
 import {
   Avatar,
   AvatarFallback,
@@ -136,95 +138,97 @@ const ChatView = ({
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-xl border border-border bg-field p-3 sm:p-4">
-        {isLoading ? (
-          <p className="text-sm text-muted-foreground">Loading messages...</p>
-        ) : messages.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No messages yet.</p>
-        ) : (
-          messages.map((message, index) => {
-            const date = new Date(message.sendTime);
-            const previousDate =
-              index > 0 ? new Date(messages[index - 1].sendTime) : null;
-            const showDate =
-              !previousDate ||
-              date.toDateString() !== previousDate.toDateString();
-            const isOwnMessage = message.sender.id === currentUserId;
+      <SimpleBar className="min-h-0 flex-1 rounded-xl border border-border bg-field">
+        <div className="flex min-h-full flex-col gap-2 p-3 sm:p-4">
+          {isLoading ? (
+            <p className="text-sm text-muted-foreground">Loading messages...</p>
+          ) : messages.length === 0 ? (
+            <p className="text-sm text-muted-foreground">No messages yet.</p>
+          ) : (
+            messages.map((message, index) => {
+              const date = new Date(message.sendTime);
+              const previousDate =
+                index > 0 ? new Date(messages[index - 1].sendTime) : null;
+              const showDate =
+                !previousDate ||
+                date.toDateString() !== previousDate.toDateString();
+              const isOwnMessage = message.sender.id === currentUserId;
 
-            return (
-              <Fragment key={message.id}>
-                {showDate && (
-                  <div className="my-2 flex justify-center">
-                    <span className="date-pill">{getDateLabel(date)}</span>
-                  </div>
-                )}
-                <div
-                  className={`flex w-full items-end gap-2 ${
-                    isOwnMessage ? "justify-end" : "justify-start"
-                  }`}
-                >
-                  {!isOwnMessage && (
-                    <Link
-                      to={`/users/${message.sender.id}`}
-                      aria-label={`View ${message.sender.username}'s profile`}
-                      title={`View ${message.sender.username}'s profile`}
-                      className="mb-5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <Avatar size="sm">
-                        {message.sender.avatar && (
-                          <AvatarImage src={message.sender.avatar} alt="" />
-                        )}
-                        <AvatarFallback>
-                          {message.sender.username.charAt(0).toUpperCase()}
-                        </AvatarFallback>
-                      </Avatar>
-                    </Link>
+              return (
+                <Fragment key={message.id}>
+                  {showDate && (
+                    <div className="my-2 flex justify-center">
+                      <span className="date-pill">{getDateLabel(date)}</span>
+                    </div>
                   )}
                   <div
-                    className={`flex max-w-[80%] flex-col ${
-                      isOwnMessage ? "items-end" : "items-start"
+                    className={`flex w-full items-end gap-2 ${
+                      isOwnMessage ? "justify-end" : "justify-start"
                     }`}
                   >
-                    <article
-                      className={`${
-                        isOwnMessage ? "bubble-out" : "bubble-in"
-                      } text-xs`}
+                    {!isOwnMessage && (
+                      <Link
+                        to={`/users/${message.sender.id}`}
+                        aria-label={`View ${message.sender.username}'s profile`}
+                        title={`View ${message.sender.username}'s profile`}
+                        className="mb-5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <Avatar size="sm">
+                          {message.sender.avatar && (
+                            <AvatarImage src={message.sender.avatar} alt="" />
+                          )}
+                          <AvatarFallback>
+                            {message.sender.username.charAt(0).toUpperCase()}
+                          </AvatarFallback>
+                        </Avatar>
+                      </Link>
+                    )}
+                    <div
+                      className={`flex max-w-[80%] flex-col ${
+                        isOwnMessage ? "items-end" : "items-start"
+                      }`}
                     >
-                      {!isOwnMessage && chat?.type !== "PRIVATE" && (
-                        <p className="mb-1 text-xs text-muted-foreground">
-                          {message.sender.username}
+                      <article
+                        className={`${
+                          isOwnMessage ? "bubble-out" : "bubble-in"
+                        } text-xs`}
+                      >
+                        {!isOwnMessage && chat?.type !== "PRIVATE" && (
+                          <p className="mb-1 text-xs text-muted-foreground">
+                            {message.sender.username}
+                          </p>
+                        )}
+                        <p className="whitespace-pre-wrap break-words">
+                          {message.content}
                         </p>
-                      )}
-                      <p className="whitespace-pre-wrap break-words">
-                        {message.content}
-                      </p>
-                      {message.media && (
-                        <a
-                          href={message.media}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="mt-2 block overflow-hidden rounded-lg"
-                        >
-                          <img
-                            src={message.media}
-                            alt="Message attachment"
-                            loading="lazy"
-                            className="max-h-64 max-w-full object-contain"
-                          />
-                        </a>
-                      )}
-                    </article>
-                    <time className="mt-1 px-1 text-[9px] text-muted-foreground">
-                      {formatMessageTime(message.sendTime)}
-                      {isOwnMessage && ` · ${message.sender.username}`}
-                    </time>
+                        {message.media && (
+                          <a
+                            href={message.media}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="mt-2 block overflow-hidden rounded-lg"
+                          >
+                            <img
+                              src={message.media}
+                              alt="Message attachment"
+                              loading="lazy"
+                              className="max-h-64 max-w-full object-contain"
+                            />
+                          </a>
+                        )}
+                      </article>
+                      <time className="mt-1 px-1 text-[9px] text-muted-foreground">
+                        {formatMessageTime(message.sendTime)}
+                        {isOwnMessage && ` · ${message.sender.username}`}
+                      </time>
+                    </div>
                   </div>
-                </div>
-              </Fragment>
-            );
-          })
-        )}
-      </div>
+                </Fragment>
+              );
+            })
+          )}
+        </div>
+      </SimpleBar>
 
       {!isConnected && (
         <p className="px-1 text-[11px] text-muted-foreground">
