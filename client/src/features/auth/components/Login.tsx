@@ -75,7 +75,7 @@ const Login = () => {
                 value={formData.username}
                 onChange={handleChange}
                 minLength={1}
-                maxLength={36}
+                maxLength={25}
                 autoCapitalize="off"
                 autoCorrect="off"
                 autoComplete="off"

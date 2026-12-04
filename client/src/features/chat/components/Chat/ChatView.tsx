@@ -277,7 +277,7 @@ const ChatView = ({
           value={content}
           onChange={(event) => setContent(event.target.value)}
           placeholder="Write a message..."
-          maxLength={250}
+          maxLength={1000}
           rows={1}
           aria-label="Message"
           className="h-9 min-h-9 max-h-24 resize-none rounded-lg border-input bg-background px-3 py-2 text-xs placeholder:text-muted-foreground"

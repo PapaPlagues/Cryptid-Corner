@@ -40,6 +40,7 @@ const CommentInput = ({
     >
       <Input
         placeholder="Add to the discussion..."
+        maxLength={280}
         value={content}
         onChange={(e) => setContent(e.target.value)}
         disabled={isSubmitting}

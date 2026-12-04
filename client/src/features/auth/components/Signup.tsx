@@ -78,7 +78,7 @@ const Signup = () => {
                 value={formData.username}
                 onChange={handleChange}
                 minLength={6}
-                maxLength={12}
+                maxLength={25}
                 autoCapitalize="off"
                 autoCorrect="off"
                 autoComplete="username"

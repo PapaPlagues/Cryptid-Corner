@@ -71,7 +71,7 @@ const CreatePost = () => {
     <form onSubmit={handleSubmit} className="composer flex flex-col gap-3">
       <Input
         placeholder="What's on your mind, fellow cryptid enthusiast?"
-        maxLength={100}
+        maxLength={280}
         value={content}
         onChange={(e) => setContent(e.target.value)}
         className="field text-sm"
@@ -119,7 +119,7 @@ const CreatePost = () => {
         </label>
 
         <div className="flex items-center gap-3">
-          <p>{content.length}/100</p>
+          <p>{content.length}/280</p>
 
           <button
             type="submit"

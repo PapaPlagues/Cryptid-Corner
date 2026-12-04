@@ -95,7 +95,7 @@ const CreateChatModalView = ({
           className="field"
           placeholder="Chat name (optional)"
           aria-label="Conversation name"
-          maxLength={32}
+          maxLength={50}
           value={name}
           onChange={(e) => setName(e.target.value)}
         />

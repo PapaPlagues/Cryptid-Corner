@@ -29,7 +29,7 @@ const validateMessageContent = (chatId: string, content: string): void => {
     !chatId ||
     typeof content !== "string" ||
     !content ||
-    content.length > 250 ||
+    content.length > 1000 ||
     content.trim().length <= 0
   ) {
     throw new Error("Payload error");

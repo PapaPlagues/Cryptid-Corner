@@ -5,7 +5,7 @@ import { profanityMatcher } from "#shared/services/textCensor.js";
 
 // Error messages
 const EMPTY_ERROR = "must not be empty.";
-const CHAT_NAME_LENGTH_ERROR = "must be a maximum of 32 characters";
+const CHAT_NAME_LENGTH_ERROR = "must be a maximum of 50 characters";
 const ARRAY_ERROR = "must be an array of user ids.";
 const UUID_ERROR = "must be a user id.";
 const USER_ID_LENGTH_ERROR = "must be between 1 and 4 ids long";
@@ -27,8 +27,8 @@ const userValidation = [
     .trim()
     .notEmpty()
     .withMessage(`Username ${EMPTY_ERROR}`)
-    .isLength({ min: 6, max: 12 })
-    .withMessage(`Username ${lengthError(6, 12)}`)
+    .isLength({ min: 6, max: 25 })
+    .withMessage(`Username ${lengthError(6, 25)}`)
     .custom((value) => {
       const guestUsername = process.env.GUEST_USERNAME;
       return (
@@ -55,8 +55,8 @@ const loginValidations = [
     .isString()
     .withMessage("Username must be a string.")
     .bail()
-    .isLength({ min: 1, max: 36 })
-    .withMessage("Username must be between 1 and 36 characters."),
+    .isLength({ min: 1, max: 25 })
+    .withMessage("Username must be between 1 and 25 characters."),
   check("password")
     .isString()
     .withMessage("Password must be a string.")
@@ -96,7 +96,7 @@ const chatNameValidations = [
     .withMessage("Chat name must be a string.")
     .bail()
     .trim()
-    .isLength({ min: 0, max: 32 })
+    .isLength({ min: 0, max: 50 })
     .withMessage(`Chat name ${CHAT_NAME_LENGTH_ERROR}`)
     .custom((value) => profanityValidation(value))
     .withMessage(`Chat name ${PROFANITY_ERROR}`),
@@ -122,8 +122,8 @@ const postValidations = [
     .trim()
     .notEmpty()
     .withMessage(`content ${EMPTY_ERROR}`)
-    .isLength({ min: 1, max: 100 })
-    .withMessage(`content ${lengthError(1, 100)}`),
+    .isLength({ min: 1, max: 280 })
+    .withMessage(`content ${lengthError(1, 280)}`),
 ];
 
 const postQueryValidationsOptional = [
@@ -147,8 +147,8 @@ const commentValidations = [
     .trim()
     .notEmpty()
     .withMessage(`content ${EMPTY_ERROR}`)
-    .isLength({ min: 1, max: 200 })
-    .withMessage(`content ${lengthError(1, 200)}`),
+    .isLength({ min: 1, max: 280 })
+    .withMessage(`content ${lengthError(1, 280)}`),
 ];
 
 const commentIdValidations = [
