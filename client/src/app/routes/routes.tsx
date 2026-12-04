@@ -35,6 +35,7 @@ const routes: RouteObject[] = [
   },
   {
     element: <PublicRoute />,
+    errorElement: <ErrorPage />,
     children: [
       {
         path: "/login",
@@ -46,6 +47,7 @@ const routes: RouteObject[] = [
       },
     ],
   },
+  { path: "*", element: <ErrorPage /> },
 ];
 
 export { routes };
