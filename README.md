@@ -34,7 +34,7 @@ A full-stack social platform for people who love cryptids, folklore, and the une
 
 - **Real-time messaging:** Socket.IO runs alongside the Express API on the same backend service, handling live delivery for both private and public chats.
 - **Private image access:** message images live in a private storage bucket. The server checks that the requester belongs to the chat before issuing a signed URL, so attachments can't be accessed by guessing links.
-- **Cookie-based authentication:** JWTs are stored in HttpOnly cookies, so the token isn't readable from client-side JavaScript. State-changing requests are checked against an allowed-origin list, and CORS and Socket.IO are configured to match.
+- **Cookie-based authentication:** JWTs are stored in HttpOnly cookies, preventing client-side JavaScript from directly accessing the token. State-changing requests are protected by origin validation, with matching CORS and Socket.IO origin restrictions.
 - **Upload validation:** the server inspects actual image contents (JPEG, PNG, GIF, or WebP, up to 250 KB) rather than trusting file extensions.
 - **Schema management:** the relational model is defined in Prisma and changes are tracked as committed migrations.
 
@@ -70,9 +70,13 @@ docs/         Deployment guide and screenshots
 **Requirements:** Node.js 20.19+, 22.12+, or 24+ (required by Prisma), a local PostgreSQL database, and a Supabase project for image storage.
 
 ```sh
-# 1. Install dependencies
-cd client && npm ci
-cd ../server && npm ci
+# Install frontend dependencies
+cd client
+npm ci
+
+# Install backend dependencies
+cd ../server
+npm ci
 
 # 2. Create env files, then fill in the placeholder values
 cp client/.env.example client/.env
