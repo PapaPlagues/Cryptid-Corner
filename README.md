@@ -7,6 +7,7 @@ A full-stack social platform for people who love cryptids, folklore, and the une
 > The backend is hosted on Render, so if the app has been idle the first request can take up to a minute to wake up. After that it runs normally.
 
 ![Home feed](docs/images/home-feed.png)
+![Login Page](docs/images/login-page.png)
 
 | Profile | Real-time chat | Mobile |
 | --- | --- | --- |
