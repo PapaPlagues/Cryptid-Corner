@@ -41,13 +41,20 @@ A full-stack social platform for people who love cryptids, folklore, and the une
 ## Architecture
 
 ```
-┌──────────────┐   HTTP (REST)    ┌────────────────────┐       ┌────────────┐
-│ React SPA    │ ───────────────▶│ Express API        │ ───▶  │ PostgreSQL │
-│ (Vercel)     │                  │ + Socket.IO        │       │ (Neon)     │
-│              │ ◀─ WebSocket ──▶│ (Render)           │ ───▶ ┌────────────┐
-└──────────────┘                  └────────────────────┘       │ Supabase   │
-                                                               │ Storage    │
-                                                               └────────────┘
+┌──────────────────┐       HTTP / WebSocket       ┌──────────────────┐
+│                  │ ◀──────────────────────────▶│                  │
+│   React Client   │                              │  Express Server  │
+│     (Vercel)     │                              │    + Socket.IO   │
+│                  │                              │     (Render)     │
+└──────────────────┘                              └────────┬─────────┘
+                                                           │
+                                              ┌────────────┴────────────┐
+                                              │                         │
+                                              ▼                         ▼
+                                     ┌────────────────┐       ┌────────────────┐
+                                     │  PostgreSQL    │       │ Supabase       │
+                                     │    (Neon)      │       │ Storage        │
+                                     └────────────────┘       └────────────────┘
 ```
 
 The client and server live in separate folders:
